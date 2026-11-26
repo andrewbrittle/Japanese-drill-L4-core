@@ -8,7 +8,7 @@ window.APP = {
   // are found as they are. Never change it.
   storagePrefix: 'jpL4',
   backupName: 'japanese-drill-backup',
-  latestChangelog: '2026-11-06-L4',
+  latestChangelog: '2026-11-26b-L4',
 
   vocabTabLabel: 'ことば',
   vocabPills: [],
@@ -32,11 +32,14 @@ window.APP = {
     numbers: { root: true, onShow: () => updateNumberTimeSwatches() },
     build: { root: true },
     grammar: { root: true },
-    'hiragana-selection': { home: 'kana-selection', onShow: () => Object.keys(HIRAGANA_SECTIONS).forEach(key => refreshKanaScoreShading('hiragana-grid-' + key)) },
-    'katakana-selection': { home: 'kana-selection', onShow: () => Object.keys(KATAKANA_SECTIONS).forEach(key => refreshKanaScoreShading('katakana-grid-' + key)) },
-    'kanji-selection': { home: 'kanji-index', onShow: () => KANJI_SECTION_KEYS.forEach(key => refreshKanaScoreShading('kanji-grid-' + key)) },
+    'hiragana-selection': { home: 'kana-selection', onShow: () => kanaPickers.hiragana && kanaPickers.hiragana.refresh() },
+    'katakana-selection': { home: 'kana-selection', onShow: () => kanaPickers.katakana && kanaPickers.katakana.refresh() },
+    'kanji-selection': { home: 'kanji-index', onShow: () => Object.keys(KANJI_SECTIONS).forEach(key => refreshKanaScoreShading('kanji-grid-' + key)) },
+    'kanji-view': { home: 'kanji-index', onShow: () => refreshKanjiViewBar() },
     'counter-quiz-selection': { home: 'numbers', onShow: () => buildCounterQuizSelectionList() },
     'desk-sheets': { home: 'build' },
+    'read-sentence': { home: 'build' },
+    'study-guide': { home: 'grammar' },
     'sentence-builder': { home: 'build' },
   },
   // Random's own drills beside All / Weakest / Untested: each level, Untaught
@@ -127,7 +130,7 @@ window.APP = {
   },
   onTileDrill: (key, cat) => { drillByMeaning = cat.noMeaningMode ? false : !!vocabTileDrillMode[key]; },
   // Screens: what happens on leaving one, which tab is lit, the すうじ tab.
-  beforeShowScreen: id => jaBeforeShowScreen(id),
+  beforeShowScreen: id => { if (typeof sgReaderClose === 'function') sgReaderClose(); if (id === 'settings' && typeof voicesFill === 'function') voicesFill(); jaBeforeShowScreen(id); },
   pillFor: id => jaPillFor(id),
   onShowScreen: id => jaOnShowScreen(id),
   // A drill started with no deck is kana, from the kana settings; Drill
@@ -146,10 +149,15 @@ window.APP = {
   onPeekHide: () => { peekStrokeToken++; },
   // Holding a word: its reading (or a kana drawn stroke by stroke); on a
   // verb, slide towards the bubble and let go for every form (2026-10-07).
-  peekFill: (b, item) => jaPeekFill(b, item),
-  peekSlide: item => isVerbItem(item) ? () => showVerbFormsPopup(item) : null,
+  // A study guide's word: its romaji, then slide for the meaning (ja/guides.js).
+  peekFill: (b, item) => item.guideWord ? studyGuidePeekFill(b, item) : jaPeekFill(b, item),
+  peekSlide: item => item.guideWord ? () => showStudyGuideWord(item.guideWord) : isVerbItem(item) ? () => showVerbFormsPopup(item) : null,
   latestWordsDefault: '1w',
   // Private word lists (the Genki file): its format, and what a word must have.
+  // The single kanji share their score with Kanji Cards (same site, so the
+  // same storage): every 'card:<n>' key lives in Cards' store (core.js,
+  // LINKED SCORES; ja/kanji.js, THE 500 KANJI).
+  linkedScores: { prefix: 'card:', storageKey: 'kanjiCardsScores' },
   privateVocab: { format: 'jp-drill-private-vocab', wordOk: it => typeof it.jp === 'string' && typeof it.romaji === 'string' },
   groupOrder: 'alphabetical',
   vocabLabel: 'Vocabulary',

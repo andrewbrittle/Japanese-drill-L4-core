@@ -245,11 +245,9 @@ window.JP_DRILL_VOCAB = {
   'vocab-colours': {
     level: 1,
     hasReference: true,
-    // Not from the textbook, but harmless and useful enough for everyone
-    // that it doesn't need gating - see buildMatchCategoryList's use of
-    // `note` for how this shows up as "Not covered in lessons" rather than
-    // the usual plain word count.
-    note: 'Not covered in lessons',
+    // (Its "Not covered in lessons" note went 13 Nov 2026: L4 Lesson 1
+    // taught the colours. The whole set, with the い-adjective forms, is
+    // the L4 group vocab-colours-l4.)
     label: 'Colours',
     chars: 'あか あお きいろ…',
     tagQuery: ['L1','colours'],
@@ -373,10 +371,10 @@ window.JP_DRILL_VOCAB = {
     chars: 'なん だれ どこ…',
     tagQuery: ['L2','question-location'],
     items: [
-      {jp:'ここ', romaji:'koko', en:'here', tags:['L2','question-location','taught','genki','genki-1-2'], dateAdded:'2026-08-01'},
+      {jp:'ここ', romaji:'koko', en:'here', tags:['L2','question-location','taught','genki','genki-1-2','linking'], dateAdded:'2026-08-01'},
       {jp:'いくら', romaji:'ikura', en:'how much', tags:['question-word','L2','question-location','taught','genki','genki-1-2'], dateAdded:'2026-08-01'},
-      {jp:'あそこ', romaji:'asoko', en:'over there', tags:['L2','question-location','taught','genki','genki-1-2'], dateAdded:'2026-08-01'},
-      {jp:'そこ', romaji:'soko', en:'there', tags:['L2','question-location','taught','genki','genki-1-2'], dateAdded:'2026-08-01'},
+      {jp:'あそこ', romaji:'asoko', en:'over there', tags:['L2','question-location','taught','genki','genki-1-2','linking'], dateAdded:'2026-08-01'},
+      {jp:'そこ', romaji:'soko', en:'there', tags:['L2','question-location','taught','genki','genki-1-2','linking'], dateAdded:'2026-08-01'},
       // なん (nan) is a distinct reading of 何 from なに (nani) used in the
       // Reference - Question words category - not the same word, kept
       // separate rather than tagged together.
@@ -894,12 +892,12 @@ window.JP_DRILL_VOCAB = {
     items: [
       {jp:'いつも', romaji:'itsumo', en:'always', tags:['L3','frequency-l3','taught','l3-1','frequency'], dateAdded:'2026-09-29'},
       {jp:'よく', romaji:'yoku', en:'often', tags:['L3','frequency-l3','taught','l3-1','genki','genki-1-3','frequency'], dateAdded:'2026-09-29'},
-      {jp:'あまり', romaji:'amari', en:'not often / seldom (+ negative verb)', tags:['L3','frequency-l3','taught','l3-1','genki','genki-1-3','frequency'], dateAdded:'2026-09-29'},
-      {jp:'ぜんぜん', romaji:'zenzen', en:'never / not at all (+ negative verb)', tags:['L3','frequency-l3','taught','l3-1','genki','genki-1-3','frequency'], altForm:'全然', altIsStandard:true, dateAdded:'2026-09-29'},
-      {jp:'それから', romaji:'sorekara', en:'and then / after that', tags:['L3','frequency-l3','taught','l3-1'], dateAdded:'2026-09-29'},
-      {jp:'そして', romaji:'soshite', en:'and / and also', tags:['L3','frequency-l3','taught','l3-1'], dateAdded:'2026-09-29'},
-      {jp:'なにも', romaji:'nanimo', en:'nothing (+ negative verb)', tags:['L3','frequency-l3','taught','l3-1'], altForm:'何も', altIsStandard:true, dateAdded:'2026-09-29'},
-      {jp:'だれにも', romaji:'dare ni mo', en:'to nobody (+ negative verb)', tags:['L3','frequency-l3','taught','l3-4'], altForm:'誰にも', altIsStandard:true, dateAdded:'2026-10-20'},
+      {jp:'あまり', romaji:'amari', en:'not very / not often (+ negative)', tags:['L3','frequency-l3','taught','l3-1','genki','genki-1-3','frequency','linking'], dateAdded:'2026-09-29'},
+      {jp:'ぜんぜん', romaji:'zenzen', en:'never / not at all (+ negative verb)', tags:['L3','frequency-l3','taught','l3-1','genki','genki-1-3','frequency','linking'], altForm:'全然', altIsStandard:true, dateAdded:'2026-09-29'},
+      {jp:'それから', romaji:'sorekara', en:'and then / after that', tags:['L3','frequency-l3','taught','l3-1','linking'], dateAdded:'2026-09-29'},
+      {jp:'そして', romaji:'soshite', en:'and / and also', tags:['L3','frequency-l3','taught','l3-1','linking'], dateAdded:'2026-09-29'},
+      {jp:'なにも', romaji:'nanimo', en:'nothing (+ negative verb)', tags:['L3','frequency-l3','taught','l3-1','linking'], altForm:'何も', altIsStandard:true, dateAdded:'2026-09-29'},
+      {jp:'だれにも', romaji:'dare ni mo', en:'to nobody (+ negative verb)', tags:['L3','frequency-l3','taught','l3-4','linking'], altForm:'誰にも', altIsStandard:true, dateAdded:'2026-10-20'},
       {jp:'まいあさ', romaji:'maiasa', en:'every morning', tags:['L3','frequency-l3','taught','l3-1','time-l3'], altForm:'毎朝', altIsStandard:true, dateAdded:'2026-09-29'},
       {jp:'けさ', romaji:'kesa', en:'this morning', tags:['L3','frequency-l3','taught','l3-1','time-l3'], altForm:'今朝', altIsStandard:true, dateAdded:'2026-09-29'},
       {jp:'こんばん', romaji:'konban', en:'tonight / this evening', tags:['L3','frequency-l3','taught','l3-1','time-l3','genki','genki-1-3'], altForm:'今晩', altIsStandard:true, dateAdded:'2026-09-29'},
@@ -908,8 +906,8 @@ window.JP_DRILL_VOCAB = {
       {jp:'なん', romaji:'nan', en:'what (before です/だ, or counters like 何時)', tags:['genki','genki-1-1','taught','L3','frequency-l3','l3-1'], dateAdded:'2026-09-12'},
       {jp:'なに', romaji:'nani', en:'what (elsewhere — before を/が, standalone)', tags:['genki','genki-1-1','taught','L3','frequency-l3','l3-1','question-word'], dateAdded:'2026-09-12'},
       // Lesson 6 (2026-11-03): もう / まだ and time words
-      {jp:'もう', romaji:'mou', en:'already / (not) yet (+ ました)', tags:['L3','frequency-l3','time-l3','taught','l3-6'], dateAdded:'2026-11-03'},
-      {jp:'まだ', romaji:'mada', en:'not yet / still (いいえ、まだです)', tags:['L3','frequency-l3','time-l3','taught','l3-6'], dateAdded:'2026-11-03'},
+      {jp:'もう', romaji:'mou', en:'already / (not) yet (+ ました)', tags:['L3','frequency-l3','time-l3','taught','l3-6','linking'], dateAdded:'2026-11-03'},
+      {jp:'まだ', romaji:'mada', en:'not yet / still (いいえ、まだです)', tags:['L3','frequency-l3','time-l3','taught','l3-6','linking'], dateAdded:'2026-11-03'},
       {jp:'これから', romaji:'korekara', en:'from now / (just) about to', tags:['L3','frequency-l3','time-l3','taught','l3-6'], dateAdded:'2026-11-03'},
       {jp:'まいしゅう', romaji:'maishuu', en:'every week', tags:['L3','frequency-l3','time-l3','taught','l3-6'], altForm:'毎週', altIsStandard:true, dateAdded:'2026-11-03'},
       {jp:'まいつき', romaji:'maitsuki', en:'every month', tags:['L3','frequency-l3','time-l3','taught','l3-6'], altForm:'毎月', altIsStandard:true, dateAdded:'2026-11-03'},
@@ -1149,8 +1147,8 @@ window.JP_DRILL_VOCAB = {
       {jp:'つめたい', romaji:'tsumetai', en:'cold (to the touch)', tags:['L3','adjectives-l3','taught','l3-3','L4','adjectives-l4','adjectives'], altForm:'冷たい', altIsStandard:true, dateAdded:'2026-10-13'},
       // Lesson 4 (2026-10-20). あかい / しろい from the gifts to avoid (red flowers, a white handkerchief).
       {jp:'すごい', romaji:'sugoi', en:'amazing / great', tags:['L3','adjectives-l3','taught','l3-4','L4','adjectives-l4','adjectives'], altForm:'凄い', dateAdded:'2026-10-20'},
-      {jp:'あかい', romaji:'akai', en:'red', tags:['L3','adjectives-l3','taught','l3-4','L4','adjectives-l4','adjectives'], altForm:'赤い', altIsStandard:true, dateAdded:'2026-10-20'},
-      {jp:'しろい', romaji:'shiroi', en:'white', tags:['L3','adjectives-l3','taught','l3-4','L4','adjectives-l4','adjectives'], altForm:'白い', altIsStandard:true, dateAdded:'2026-10-20'},
+      {jp:'あかい', romaji:'akai', en:'red', tags:['L3','adjectives-l3','taught','l3-4','L4','adjectives-l4','adjectives','colours'], altForm:'赤い', altIsStandard:true, dateAdded:'2026-10-20'},
+      {jp:'しろい', romaji:'shiroi', en:'white', tags:['L3','adjectives-l3','taught','l3-4','L4','adjectives-l4','adjectives','colours'], altForm:'白い', altIsStandard:true, dateAdded:'2026-10-20'},
     ],
   },
   // Lesson 3: inviting, arranging to meet, and set phrases for gifts.
@@ -1291,7 +1289,10 @@ window.JP_DRILL_VOCAB = {
   // Lesson 8 of Minna no Nihongo (adjectives), added AHEAD of the class from
   // the textbook's usual Lesson 8 list so Andrew meets them first. Tagged
   // l4-preview: when the real handout arrives, reconcile (keep, re-gloss or
-  // move) and drop the tag. adj-na marks な-adjectives (the engine and the
+  // move) and drop the tag. Reconciled 10 Nov after Lesson 1: every preview
+  // word the class covered lost the tag; たのしい, せいかつ, 〜が and the two
+  // leaving phrases weren't in Lesson 1, so they keep l4-preview (no l4-1)
+  // until a lesson covers them. adj-na marks な-adjectives (the engine and the
   // Adjective forms drill read it); everything else tagged adjectives is an
   // い-adjective. Older adjectives are tagged forward into adjectives-l4 too,
   // so all the adjectives drill together.
@@ -1302,22 +1303,45 @@ window.JP_DRILL_VOCAB = {
     chars: 'おおきい きれい しずか…',
     tagQuery: ['L4','adjectives-l4'],
     items: [
-      {jp:'ハンサム', romaji:'hansamu', en:'handsome', tags:['L4','adjectives-l4','adjectives','adj-na','taught','l4-1','l4-preview'], dateAdded:'2026-11-04'},
-      {jp:'しずか', romaji:'shizuka', en:'quiet', tags:['L4','adjectives-l4','adjectives','adj-na','taught','l4-1','l4-preview'], altForm:'静か', altIsStandard:true, dateAdded:'2026-11-04'},
-      {jp:'にぎやか', romaji:'nigiyaka', en:'lively, busy (of a place)', tags:['L4','adjectives-l4','adjectives','adj-na','taught','l4-1','l4-preview'], dateAdded:'2026-11-04'},
-      {jp:'ゆうめい', romaji:'yuumei', en:'famous', tags:['L4','adjectives-l4','adjectives','adj-na','taught','l4-1','l4-preview'], altForm:'有名', altIsStandard:true, dateAdded:'2026-11-04'},
-      {jp:'しんせつ', romaji:'shinsetsu', en:'kind, helpful', tags:['L4','adjectives-l4','adjectives','adj-na','taught','l4-1','l4-preview'], altForm:'親切', altIsStandard:true, dateAdded:'2026-11-04'},
-      {jp:'げんき', romaji:'genki', en:'well, energetic', tags:['L4','adjectives-l4','adjectives','adj-na','taught','l4-1','l4-preview'], altForm:'元気', altIsStandard:true, dateAdded:'2026-11-04'},
-      {jp:'ひま', romaji:'hima', en:'free (not busy)', tags:['L4','adjectives-l4','adjectives','adj-na','taught','l4-1','l4-preview'], altForm:'暇', altIsStandard:true, dateAdded:'2026-11-04'},
-      {jp:'べんり', romaji:'benri', en:'convenient', tags:['L4','adjectives-l4','adjectives','adj-na','taught','l4-1','l4-preview'], altForm:'便利', altIsStandard:true, dateAdded:'2026-11-04'},
-      {jp:'わるい', romaji:'warui', en:'bad', tags:['L4','adjectives-l4','adjectives','taught','l4-1','l4-preview'], altForm:'悪い', altIsStandard:true, dateAdded:'2026-11-04'},
-      {jp:'むずかしい', romaji:'muzukashii', en:'difficult', tags:['L4','adjectives-l4','adjectives','taught','l4-1','l4-preview'], altForm:'難しい', altIsStandard:true, dateAdded:'2026-11-04'},
-      {jp:'やさしい', romaji:'yasashii', en:'easy / kind (people)', tags:['L4','adjectives-l4','adjectives','taught','l4-1','l4-preview'], altForm:'易しい', altIsStandard:true, dateAdded:'2026-11-04'},
-      {jp:'ひくい', romaji:'hikui', en:'low, short (height)', tags:['L4','adjectives-l4','adjectives','taught','l4-1','l4-preview'], altForm:'低い', altIsStandard:true, dateAdded:'2026-11-04'},
-      {jp:'たのしい', romaji:'tanoshii', en:'fun, enjoyable', tags:['L4','adjectives-l4','adjectives','taught','l4-1','l4-preview'], altForm:'楽しい', altIsStandard:true, dateAdded:'2026-11-04'},
-      {jp:'くろい', romaji:'kuroi', en:'black', tags:['L4','adjectives-l4','adjectives','taught','l4-1','l4-preview'], altForm:'黒い', altIsStandard:true, dateAdded:'2026-11-04'},
-      {jp:'あおい', romaji:'aoi', en:'blue', tags:['L4','adjectives-l4','adjectives','taught','l4-1','l4-preview'], altForm:'青い', altIsStandard:true, dateAdded:'2026-11-04'},
+      {jp:'ハンサム', romaji:'hansamu', en:'handsome', tags:['L4','adjectives-l4','adjectives','adj-na','taught','l4-1'], dateAdded:'2026-11-04'},
+      {jp:'しずか', romaji:'shizuka', en:'quiet', tags:['L4','adjectives-l4','adjectives','adj-na','taught','l4-1'], altForm:'静か', altIsStandard:true, dateAdded:'2026-11-04'},
+      {jp:'にぎやか', romaji:'nigiyaka', en:'lively, busy (of a place)', tags:['L4','adjectives-l4','adjectives','adj-na','taught','l4-1'], altForm:'賑やか', dateAdded:'2026-11-04'},
+      {jp:'ゆうめい', romaji:'yuumei', en:'famous', tags:['L4','adjectives-l4','adjectives','adj-na','taught','l4-1'], altForm:'有名', altIsStandard:true, dateAdded:'2026-11-04'},
+      {jp:'しんせつ', romaji:'shinsetsu', en:'kind, helpful', tags:['L4','adjectives-l4','adjectives','adj-na','taught','l4-1'], altForm:'親切', altIsStandard:true, dateAdded:'2026-11-04'},
+      {jp:'げんき', romaji:'genki', en:'well, energetic', tags:['L4','adjectives-l4','adjectives','adj-na','taught','l4-1'], altForm:'元気', altIsStandard:true, dateAdded:'2026-11-04'},
+      {jp:'ひま', romaji:'hima', en:'free (not busy)', tags:['L4','adjectives-l4','adjectives','adj-na','taught','l4-1'], altForm:'暇', altIsStandard:true, dateAdded:'2026-11-04'},
+      {jp:'べんり', romaji:'benri', en:'convenient', tags:['L4','adjectives-l4','adjectives','adj-na','taught','l4-1'], altForm:'便利', altIsStandard:true, dateAdded:'2026-11-04'},
+      {jp:'わるい', romaji:'warui', en:'bad', tags:['L4','adjectives-l4','adjectives','taught','l4-1'], altForm:'悪い', altIsStandard:true, dateAdded:'2026-11-04'},
+      {jp:'むずかしい', romaji:'muzukashii', en:'difficult', tags:['L4','adjectives-l4','adjectives','taught','l4-1'], altForm:'難しい', altIsStandard:true, dateAdded:'2026-11-04'},
+      {jp:'やさしい', romaji:'yasashii', en:'easy / kind (people)', tags:['L4','adjectives-l4','adjectives','taught','l4-1'], altForm:'易しい', altIsStandard:true, dateAdded:'2026-11-04'},
+      {jp:'ひくい', romaji:'hikui', en:'low, short (height)', tags:['L4','adjectives-l4','adjectives','taught','l4-1'], altForm:'低い', altIsStandard:true, dateAdded:'2026-11-04'},
+      {jp:'たのしい', romaji:'tanoshii', en:'fun, enjoyable', tags:['L4','adjectives-l4','adjectives','taught','l4-3'], altForm:'楽しい', altIsStandard:true, dateAdded:'2026-11-04'},
+      {jp:'くろい', romaji:'kuroi', en:'black', tags:['L4','adjectives-l4','adjectives','taught','l4-1','colours'], altForm:'黒い', altIsStandard:true, dateAdded:'2026-11-04'},
+      {jp:'あおい', romaji:'aoi', en:'blue', tags:['L4','adjectives-l4','adjectives','taught','l4-1','colours'], altForm:'青い', altIsStandard:true, dateAdded:'2026-11-04'},
+      // Lesson 1 (2026-11-10): the rest of the class charts and colour sheet.
+      {jp:'つまらない', romaji:'tsumaranai', en:'boring', tags:['L4','adjectives-l4','adjectives','taught','l4-1'], dateAdded:'2026-11-10'},
+      {jp:'きいろい', romaji:'kiiroi', en:'yellow', tags:['L4','adjectives-l4','adjectives','taught','l4-1','colours'], altForm:'黄色い', altIsStandard:true, dateAdded:'2026-11-10'},
+      {jp:'ちゃいろい', romaji:'chairoi', en:'brown', tags:['L4','adjectives-l4','adjectives','taught','l4-1','colours'], altForm:'茶色い', altIsStandard:true, dateAdded:'2026-11-10'},
     ],
+  },
+  // COLOURS, the whole set (13 Nov 2026, Andrew, after L4 Lesson 1): every
+  // word tagged colours, wherever it lives - the L1 colour nouns, the six
+  // い-adjective forms, グレー and あいいろ - side by side (sorted by the
+  // English, so あか and あかい sit together). Stores nothing itself; each
+  // word keeps its home and its score. `about` explains the split on the
+  // group's screen; colourTiles gives the tiles their colour edges.
+  'vocab-colours-l4': {
+    level: 4,
+    hasReference: true,
+    colourTiles: true,
+    label: 'Colours',
+    chars: 'あか あかい みどり…',
+    tagQuery: 'colours',
+    about: [
+      'Six colours are also い-adjectives: あか → あかい, あお → あおい, しろ → しろい, くろ → くろい, きいろ → きいろい, ちゃいろ → ちゃいろい. Before a noun: あかい くるま. On its own: くるまは あかいです.',
+      'The rest are nouns only: みどり, むらさき, オレンジ, ピンク, グレー, あいいろ. Before a noun they take の: みどりの かばん. On their own: かばんは みどりです.',
+    ],
+    items: [],
   },
   'vocab-general-l4': {
     level: 4,
@@ -1326,14 +1350,61 @@ window.JP_DRILL_VOCAB = {
     chars: 'とても ところ さくら…',
     tagQuery: ['L4','general-l4'],
     items: [
-      {jp:'ひと', romaji:'hito', en:'person', tags:['L4','general-l4','taught','l4-1','l4-preview'], altForm:'人', altIsStandard:true, dateAdded:'2026-11-04'},
-      {jp:'さくら', romaji:'sakura', en:'cherry blossom', tags:['L4','general-l4','taught','l4-1','l4-preview'], altForm:'桜', altIsStandard:true, dateAdded:'2026-11-04'},
-      {jp:'ところ', romaji:'tokoro', en:'place', tags:['L4','general-l4','taught','l4-1','l4-preview'], altForm:'所', altIsStandard:true, dateAdded:'2026-11-04'},
-      {jp:'せいかつ', romaji:'seikatsu', en:'(daily) life', tags:['L4','general-l4','taught','l4-1','l4-preview'], altForm:'生活', altIsStandard:true, dateAdded:'2026-11-04'},
-      {jp:'とても', romaji:'totemo', en:'very', tags:['L4','general-l4','taught','l4-1','l4-preview'], dateAdded:'2026-11-04'},
-      {jp:'〜が', romaji:'~ga', en:'but (〜ですが、〜です)', tags:['L4','general-l4','taught','l4-1','l4-preview'], dateAdded:'2026-11-04'},
-      {jp:'そろそろ しつれいします', romaji:'sorosoro shitsurei shimasu', en:'I should be going (politely leaving)', tags:['L4','general-l4','phrases-l4','taught','l4-1','l4-preview'], dateAdded:'2026-11-04'},
-      {jp:'また いらっしゃって ください', romaji:'mata irasshatte kudasai', en:'please come again', tags:['L4','general-l4','phrases-l4','taught','l4-1','l4-preview'], dateAdded:'2026-11-04'},
+      {jp:'ひと', romaji:'hito', en:'person', tags:['L4','general-l4','taught','l4-1'], altForm:'人', altIsStandard:true, dateAdded:'2026-11-04'},
+      {jp:'さくら', romaji:'sakura', en:'cherry blossom', tags:['L4','general-l4','taught','l4-1'], altForm:'桜', altIsStandard:true, dateAdded:'2026-11-04'},
+      {jp:'ところ', romaji:'tokoro', en:'place', tags:['L4','general-l4','taught','l4-1'], altForm:'所', altIsStandard:true, dateAdded:'2026-11-04'},
+      {jp:'せいかつ', romaji:'seikatsu', en:'(daily) life', tags:['L4','general-l4','taught','l4-3'], altForm:'生活', altIsStandard:true, dateAdded:'2026-11-04'},
+      {jp:'とても', romaji:'totemo', en:'very', tags:['L4','general-l4','taught','l4-1'], dateAdded:'2026-11-04'},
+      {jp:'〜が', romaji:'~ga', en:'but (〜ですが、〜です)', tags:['L4','general-l4','taught','l4-3'], dateAdded:'2026-11-04'},
+      {jp:'そろそろ しつれいします', romaji:'sorosoro shitsurei shimasu', en:'I should be going (politely leaving)', tags:['L4','general-l4','phrases-l4','taught','l4-3'], dateAdded:'2026-11-04'},
+      {jp:'また いらっしゃって ください', romaji:'mata irasshatte kudasai', en:'please come again', tags:['L4','general-l4','phrases-l4','taught','l4-3'], dateAdded:'2026-11-04'},
+      // Lesson 1 (2026-11-10): これ (taught early on, now in the class's
+      // これは おおきい かばんです), nouns from the adjective charts, the colour
+      // sheet, the practices and the listening; the tea-offering phrases.
+      {jp:'これ', romaji:'kore', en:'this (one)', tags:['L4','general-l4','taught','l4-1'], dateAdded:'2026-11-10'},
+      {jp:'おとこのこ', romaji:'otoko no ko', en:'boy', tags:['L4','general-l4','taught','l4-1'], altForm:'男の子', altIsStandard:true, dateAdded:'2026-11-10'},
+      {jp:'おとこのひと', romaji:'otoko no hito', en:'man', tags:['L4','general-l4','taught','l4-1'], altForm:'男の人', altIsStandard:true, dateAdded:'2026-11-10'},
+      {jp:'たてもの', romaji:'tatemono', en:'building', tags:['L4','general-l4','taught','l4-1'], altForm:'建物', altIsStandard:true, dateAdded:'2026-11-10'},
+      {jp:'まつり', romaji:'matsuri', en:'festival', tags:['L4','general-l4','taught','l4-1'], altForm:'祭り', altIsStandard:true, dateAdded:'2026-11-10'},
+      {jp:'ばんぐみ', romaji:'bangumi', en:'programme (TV, radio)', tags:['L4','general-l4','taught','l4-1'], altForm:'番組', altIsStandard:true, dateAdded:'2026-11-10'},
+      {jp:'テスト', romaji:'tesuto', en:'test', tags:['L4','general-l4','taught','l4-1'], dateAdded:'2026-11-10'},
+      {jp:'いろ', romaji:'iro', en:'colour', tags:['L4','general-l4','taught','l4-1'], altForm:'色', altIsStandard:true, dateAdded:'2026-11-10'},
+      {jp:'グレー', romaji:'guree', en:'grey', tags:['L4','general-l4','taught','l4-1','colours'], dateAdded:'2026-11-10'},
+      {jp:'あいいろ', romaji:'aiiro', en:'indigo', tags:['L4','general-l4','taught','l4-1','colours'], altForm:'藍色', dateAdded:'2026-11-10'},
+      {jp:'にじ', romaji:'niji', en:'rainbow', tags:['L4','general-l4','taught','l4-1'], altForm:'虹', altIsStandard:true, dateAdded:'2026-11-10'},
+      {jp:'ばら', romaji:'bara', en:'rose', tags:['L4','general-l4','taught','l4-1'], altForm:'薔薇', dateAdded:'2026-11-10'},
+      {jp:'パンダ', romaji:'panda', en:'panda', tags:['L4','general-l4','taught','l4-1'], dateAdded:'2026-11-10'},
+      {jp:'ハムスター', romaji:'hamusutaa', en:'hamster', tags:['L4','general-l4','taught','l4-1'], dateAdded:'2026-11-10'},
+      {jp:'ふじさん', romaji:'fujisan', en:'Mount Fuji', tags:['L4','general-l4','taught','l4-1'], altForm:'富士山', altIsStandard:true, dateAdded:'2026-11-10'},
+      {jp:'デザイン', romaji:'dezain', en:'design', tags:['L4','general-l4','taught','l4-1'], dateAdded:'2026-11-10'},
+      {jp:'ウインドーショッピング', romaji:'uindoo shoppingu', en:'window shopping', tags:['L4','general-l4','taught','l4-1'], dateAdded:'2026-11-10'},
+      {jp:'いかがですか', romaji:'ikaga desu ka', en:'would you like …? (offering)', tags:['L4','general-l4','phrases-l4','taught','l4-1'], dateAdded:'2026-11-10'},
+      {jp:'けっこうです', romaji:'kekkou desu', en:'no, thank you (I\'m fine)', tags:['L4','general-l4','phrases-l4','taught','l4-1'], dateAdded:'2026-11-10'},
+      {jp:'もう いっぱい', romaji:'mou ippai', en:'another cup / glass', tags:['L4','general-l4','phrases-l4','taught','l4-1'], dateAdded:'2026-11-10'},
+      {jp:'もう ひとつ', romaji:'mou hitotsu', en:'another one', tags:['L4','general-l4','phrases-l4','taught','l4-1'], dateAdded:'2026-11-10'},
+      // Lesson 2 (2026-11-17): negative adjectives, とても / あまり. Nearly
+      // all its words were taught already; new: the fill-in sheet's
+      // しけん / きゅうりょう / ゆめ, the Q&A's ビル and クラス, にほんじん from
+      // the negative chart, どらやき from the とても / あまり pictures.
+      // おにぎり (the Q&A) moves from untaught to taught.
+      {jp:'しけん', romaji:'shiken', en:'exam', tags:['L4','general-l4','taught','l4-2'], altForm:'試験', altIsStandard:true, dateAdded:'2026-11-17'},
+      {jp:'きゅうりょう', romaji:'kyuuryou', en:'salary, pay', tags:['L4','general-l4','taught','l4-2'], altForm:'給料', altIsStandard:true, dateAdded:'2026-11-17'},
+      {jp:'ゆめ', romaji:'yume', en:'dream', tags:['L4','general-l4','taught','l4-2'], altForm:'夢', altIsStandard:true, dateAdded:'2026-11-17'},
+      {jp:'ビル', romaji:'biru', en:'building (office block)', tags:['L4','general-l4','taught','l4-2'], dateAdded:'2026-11-17'},
+      {jp:'クラス', romaji:'kurasu', en:'class', tags:['L4','general-l4','taught','l4-2'], dateAdded:'2026-11-17'},
+      {jp:'にほんじん', romaji:'nihonjin', en:'Japanese (person)', tags:['L4','general-l4','taught','l4-2'], altForm:'日本人', altIsStandard:true, dateAdded:'2026-11-17'},
+      {jp:'どらやき', romaji:'dorayaki', en:'dorayaki (pancakes with sweet bean filling)', tags:['L4','general-l4','taught','l4-2'], dateAdded:'2026-11-17'},
+      // Lesson 3 (2026-11-24): 〜が (but) and そして, どう, the question words
+      // (どれ now taught), the leaving dialogue. The preview's たのしい,
+      // せいかつ, 〜が and both leaving phrases are l4-3 now (were l4-preview).
+      {jp:'たいへん', romaji:'taihen', en:'hard, tough (a lot of work)', tags:['L4','adjectives-l4','adjectives','adj-na','taught','l4-3'], altForm:'大変', altIsStandard:true, dateAdded:'2026-11-24'},
+      {jp:'りょう', romaji:'ryou', en:'dormitory, company housing', tags:['L4','general-l4','taught','l4-3'], altForm:'寮', altIsStandard:true, dateAdded:'2026-11-24'},
+      {jp:'ロボット', romaji:'robotto', en:'robot', tags:['L4','general-l4','taught','l4-3'], dateAdded:'2026-11-24'},
+      {jp:'ケース', romaji:'keesu', en:'case (a phone case)', tags:['L4','general-l4','taught','l4-3'], dateAdded:'2026-11-24'},
+      {jp:'Jポップ', romaji:'jei poppu', en:'J-pop', tags:['L4','general-l4','taught','l4-3'], dateAdded:'2026-11-24'},
+      {jp:'れんきゅう', romaji:'renkyuu', en:'holidays in a row, a long weekend', tags:['L4','general-l4','taught','l4-3'], altForm:'連休', altIsStandard:true, dateAdded:'2026-11-24'},
+      {jp:'もう いっぱい', romaji:'mou ippai', en:'another cup, one more (drink)', tags:['L4','general-l4','phrases-l4','taught','l4-3'], dateAdded:'2026-11-24'},
+      {jp:'なら', romaji:'nara', en:'Nara (city)', tags:['L4','general-l4','taught','l4-3'], altForm:'奈良', altIsStandard:true, dateAdded:'2026-11-24'},
     ],
   },
   // みず (water) moved out to Level 2's General vocabulary in Week 6, now
@@ -1371,40 +1442,40 @@ window.JP_DRILL_VOCAB = {
     label: 'Useful words for the trip',
     chars: 'すし きっぷ たすけて…',
     items: [
-      {jp:'おおきい', romaji:'ookii', en:'big', tags:['trip','adjectives','taught','curated','te-shops','tourist','L4','adjectives-l4','l4-1'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
-      {jp:'やすい', romaji:'yasui', en:'cheap', tags:['trip','adjectives','taught','curated','te-shops','tourist','L4','adjectives-l4','l4-1'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
+      {jp:'おおきい', romaji:'ookii', en:'big', tags:['trip','adjectives','taught','curated','te-shops','tourist','L4','adjectives-l4','l4-1'], dateAdded:'2026-08-01'},
+      {jp:'やすい', romaji:'yasui', en:'cheap', tags:['trip','adjectives','taught','curated','te-shops','tourist','L4','adjectives-l4','l4-1'], dateAdded:'2026-08-01'},
       // のみもの moved to vocab-materials-hotel-appliances (real-world
       // evidenced copy, seen as a microwave preset button) - not
       // duplicated here, drillable from its real home instead.
-      {jp:'いりぐち', romaji:'iriguchi', en:'entrance', tags:['trip','stations','taught','curated','te-around','L3','places-l3','l3-3','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
-      {jp:'でぐち', romaji:'deguchi', en:'exit', tags:['trip','stations','taught','curated','te-around','L3','places-l3','l3-3','tourist'], altForm:'出口', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
-      {jp:'たかい', romaji:'takai', en:'expensive / tall, high', tags:['trip','adjectives','taught','curated','genki','genki-1-2','te-shops','tourist','L4','adjectives-l4','l4-1'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
-      {jp:'たべもの', romaji:'tabemono', en:'food', tags:['trip','food-drink','taught','curated','food-type','L3','food-drink-l3','l3-1','te-food','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
-      {jp:'おちゃ', romaji:'ocha', en:'green tea', tags:['trip','food-drink','taught','curated','drink','L3','food-drink-l3','l3-1','genki','genki-1-3','te-food','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
+      {jp:'いりぐち', romaji:'iriguchi', en:'entrance', tags:['trip','stations','taught','curated','te-around','L3','places-l3','l3-3','tourist'], dateAdded:'2026-08-01'},
+      {jp:'でぐち', romaji:'deguchi', en:'exit', tags:['trip','stations','taught','curated','te-around','L3','places-l3','l3-3','tourist'], altForm:'出口', altIsStandard:true, dateAdded:'2026-08-01'},
+      {jp:'たかい', romaji:'takai', en:'expensive / tall, high', tags:['trip','adjectives','taught','curated','genki','genki-1-2','te-shops','tourist','L4','adjectives-l4','l4-1'], dateAdded:'2026-08-01'},
+      {jp:'たべもの', romaji:'tabemono', en:'food', tags:['trip','food-drink','taught','curated','food-type','L3','food-drink-l3','l3-1','te-food','tourist'], dateAdded:'2026-08-01'},
+      {jp:'おちゃ', romaji:'ocha', en:'green tea', tags:['trip','food-drink','taught','curated','drink','L3','food-drink-l3','l3-1','genki','genki-1-3','te-food','tourist'], dateAdded:'2026-08-01'},
       {jp:'たすけて', romaji:'tasukete', en:'help!', tags:['phrase','trip','emergency','untaught','curated','te-phrases','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
       {jp:'いたい', romaji:'itai', en:'it hurts / ouch', tags:['trip','emergency','untaught','curated','te-health','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
-      {jp:'くすり', romaji:'kusuri', en:'medicine', tags:['trip','emergency','taught','curated','L3','food-drink-l3','l3-1','te-health','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
+      {jp:'くすり', romaji:'kusuri', en:'medicine', tags:['trip','emergency','taught','curated','L3','food-drink-l3','l3-1','te-health','tourist'], dateAdded:'2026-08-01'},
       {jp:'けいさつ', romaji:'keisatsu', en:'police', tags:['trip','emergency','untaught','curated','te-health','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
-      {jp:'ラーメン', romaji:'raamen', en:'ramen', tags:['trip','food-drink','taught','curated','food-type','L3','food-drink-l3','l3-1','te-food','tourist'], altForm:'らーめん', source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
+      {jp:'ラーメン', romaji:'raamen', en:'ramen', tags:['trip','food-drink','taught','curated','food-type','L3','food-drink-l3','l3-1','te-food','tourist'], altForm:'らーめん', dateAdded:'2026-08-01'},
       {jp:'やすみ', romaji:'yasumi', en:'rest / day off / closed', tags:['trip','places','untaught','curated','te-weather','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
       {jp:'さけ', romaji:'sake', en:'sake / alcohol', tags:['trip','food-drink','untaught','curated','drink','te-food','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
       {jp:'みせ', romaji:'mise', en:'shop', tags:['trip','shopping','untaught','curated','te-shops','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
-      {jp:'ちいさい', romaji:'chiisai', en:'small', tags:['trip','adjectives','taught','curated','te-shops','tourist','L4','adjectives-l4','l4-1'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
-      {jp:'そば', romaji:'soba', en:'soba noodles', tags:['trip','food-drink','taught','curated','food-type','te-food','L3','food-drink-l3','l3-3','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
+      {jp:'ちいさい', romaji:'chiisai', en:'small', tags:['trip','adjectives','taught','curated','te-shops','tourist','L4','adjectives-l4','l4-1'], dateAdded:'2026-08-01'},
+      {jp:'そば', romaji:'soba', en:'soba noodles', tags:['trip','food-drink','taught','curated','food-type','te-food','L3','food-drink-l3','l3-3','tourist'], dateAdded:'2026-08-01'},
       // altForm added 2026-08-15 - お土産 seen on real signage (batch 6 part
       // 2, Osaka hotel lobby), same "fold the real form in rather than
       // duplicate" call made for ちかてつ/バスてい in batch 6 part 1.
-      {jp:'おみやげ', romaji:'omiyage', en:'souvenir', tags:['trip','shopping','taught','curated','te-shops','L3','gifts-l3','l3-3','tourist'], altForm:'お土産', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
-      {jp:'すし', romaji:'sushi', en:'sushi', tags:['trip','food-drink','curated','food-type','taught','L3','food-drink-l3','l3-2','te-food','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
-      {jp:'てんぷら', romaji:'tenpura', en:'tempura', tags:['trip','food-drink','taught','curated','food-type','L3','food-drink-l3','l3-1','te-food','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
+      {jp:'おみやげ', romaji:'omiyage', en:'souvenir', tags:['trip','shopping','taught','curated','te-shops','L3','gifts-l3','l3-3','tourist'], altForm:'お土産', altIsStandard:true, dateAdded:'2026-08-01'},
+      {jp:'すし', romaji:'sushi', en:'sushi', tags:['trip','food-drink','curated','food-type','taught','L3','food-drink-l3','l3-2','te-food','tourist'], dateAdded:'2026-08-01'},
+      {jp:'てんぷら', romaji:'tenpura', en:'tempura', tags:['trip','food-drink','taught','curated','food-type','L3','food-drink-l3','l3-1','te-food','tourist'], dateAdded:'2026-08-01'},
       // きっぷ moved out - the same word, kanji form already folded in, is
       // stored (and drillable) under Materials — Stations instead, not
       // duplicated here.
-      {jp:'まち', romaji:'machi', en:'town', tags:['trip','places','taught','curated','te-around','tourist','L4','general-l4','l4-1'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
+      {jp:'まち', romaji:'machi', en:'town', tags:['trip','places','taught','curated','te-around','tourist','L4','general-l4','l4-1'], dateAdded:'2026-08-01'},
       {jp:'のりかえ', romaji:'norikae', en:'transfer / change trains', tags:['trip','stations','untaught','curated','te-around','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
-      {jp:'うどん', romaji:'udon', en:'udon noodles', tags:['trip','food-drink','taught','curated','food-type','te-food','L3','food-drink-l3','l3-3','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
+      {jp:'うどん', romaji:'udon', en:'udon noodles', tags:['trip','food-drink','taught','curated','food-type','te-food','L3','food-drink-l3','l3-3','tourist'], dateAdded:'2026-08-01'},
       // Tourist essentials additions (2026-10-11) - Little words (te-little) and Hotel & travel kit (te-hotel), from the Portuguese-test gap list.
-      {jp:'たぶん', romaji:'tabun', en:'maybe / probably', tags:['trip','te-little','taught','curated','L3','phrases-l3','l3-3','tourist'], altForm:'多分', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-10-11'},
+      {jp:'たぶん', romaji:'tabun', en:'maybe / probably', tags:['trip','te-little','taught','curated','L3','phrases-l3','l3-3','tourist'], altForm:'多分', altIsStandard:true, dateAdded:'2026-10-11'},
       {jp:'もちろん', romaji:'mochiron', en:'of course', tags:['trip','te-little','untaught','curated','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-10-11'},
       {jp:'なるほど', romaji:'naruhodo', en:'I see', tags:['trip','te-little','untaught','curated','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-10-11'},
       {jp:'そうですね', romaji:'sou desu ne', en:'that\'s right / let me see', tags:['trip','te-little','untaught','curated','genki','genki-1-3','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-10-11'},
@@ -1420,15 +1491,15 @@ window.JP_DRILL_VOCAB = {
       {jp:'ぜんぶ', romaji:'zenbu', en:'all / everything', tags:['trip','te-little','untaught','curated','tourist'], altForm:'全部', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-10-11'},
       {jp:'じゅうぶん', romaji:'juubun', en:'enough', tags:['trip','te-little','untaught','curated','tourist'], altForm:'十分', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-10-11'},
       {jp:'まだです', romaji:'mada desu', en:'not yet', tags:['trip','te-little','untaught','curated','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-10-11'},
-      {jp:'あとで', romaji:'ato de', en:'later', tags:['trip','te-little','taught','curated','tourist','L3','frequency-l3','time-l3','l3-6'], altForm:'後で', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-10-11'},
+      {jp:'あとで', romaji:'ato de', en:'later', tags:['trip','te-little','taught','curated','tourist','L3','frequency-l3','time-l3','l3-6'], altForm:'後で', altIsStandard:true, dateAdded:'2026-10-11'},
       {jp:'もうすぐ', romaji:'mou sugu', en:'soon', tags:['trip','te-little','untaught','curated','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-10-11'},
       {jp:'おなかが すきました', romaji:'onaka ga sukimashita', en:'I\'m hungry', tags:['trip','te-little','untaught','curated','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-10-11'},
       {jp:'のどが かわきました', romaji:'nodo ga kawakimashita', en:'I\'m thirsty', tags:['trip','te-little','untaught','curated','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-10-11'},
       {jp:'ねむい', romaji:'nemui', en:'sleepy', tags:['trip','te-little','untaught','curated','tourist'], altForm:'眠い', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-10-11'},
       {jp:'つかれました', romaji:'tsukaremashita', en:'I\'m tired', tags:['trip','te-little','untaught','curated','tourist'], altForm:'疲れました', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-10-11'},
-      {jp:'いそがしい', romaji:'isogashii', en:'busy', tags:['trip','te-little','taught','curated','tourist','L4','adjectives-l4','adjectives','l4-1'], altForm:'忙しい', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-10-11'},
+      {jp:'いそがしい', romaji:'isogashii', en:'busy', tags:['trip','te-little','taught','curated','tourist','L4','adjectives-l4','adjectives','l4-1'], altForm:'忙しい', altIsStandard:true, dateAdded:'2026-10-11'},
       {jp:'じゅうでんき', romaji:'juudenki', en:'charger', tags:['trip','te-hotel','untaught','curated','tourist'], altForm:'充電器', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-10-11'},
-      {jp:'コンセント', romaji:'konsento', en:'socket', tags:['trip','te-hotel','taught','curated','tourist','L3','loanwords-l3','l3-5'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-10-11'},
+      {jp:'コンセント', romaji:'konsento', en:'socket', tags:['trip','te-hotel','taught','curated','tourist','L3','loanwords-l3','l3-5'], dateAdded:'2026-10-11'},
       {jp:'へんかんプラグ', romaji:'henkan puragu', en:'plug adapter', tags:['trip','te-hotel','untaught','curated','tourist'], altForm:'変換プラグ', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-10-11'},
       {jp:'モバイルバッテリー', romaji:'mobairu batterii', en:'power bank', tags:['trip','te-hotel','untaught','curated','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-10-11'},
       {jp:'パスワード', romaji:'pasuwaado', en:'password', tags:['trip','te-hotel','untaught','curated','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-10-11'},
@@ -1468,14 +1539,14 @@ window.JP_DRILL_VOCAB = {
     label: 'Food & drink',
     chars: 'ぎょうざ さしみ からい…',
     items: [
-      {jp:'ぎゅうにく', romaji:'gyuuniku', en:'beef', tags:['food-drink','taught','curated','food-type','L3','food-drink-l3','l3-1','te-food','tourist'], altForm:'牛肉', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
+      {jp:'ぎゅうにく', romaji:'gyuuniku', en:'beef', tags:['food-drink','taught','curated','food-type','L3','food-drink-l3','l3-1','te-food','tourist'], altForm:'牛肉', altIsStandard:true, dateAdded:'2026-08-01'},
       {jp:'おべんとう', romaji:'obentou', en:'bento (boxed lunch)', tags:['food-drink','untaught','curated','food-type','te-food','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
       {jp:'おかいけい おねがいします', romaji:'okaikei onegaishimasu', en:'bill, please', tags:['phrase','food-drink','untaught','curated','dining-phrase','te-phrases','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
-      {jp:'とりにく', romaji:'toriniku', en:'chicken (meat)', tags:['food-drink','taught','curated','food-type','L3','food-drink-l3','l3-1','te-food','tourist'], altForm:'鶏肉', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
+      {jp:'とりにく', romaji:'toriniku', en:'chicken (meat)', tags:['food-drink','taught','curated','food-type','L3','food-drink-l3','l3-1','te-food','tourist'], altForm:'鶏肉', altIsStandard:true, dateAdded:'2026-08-01'},
       {jp:'カレーライス', romaji:'kareeraisu', en:'curry rice', tags:['food-drink','untaught','curated','food-type','te-food','tourist'], altForm:'かれーらいす', source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
-      {jp:'おいしい', romaji:'oishii', en:'delicious / tasty', tags:['food-drink','taught','curated','food-adjective','genki','genki-1-2','te-food','tourist','L4','adjectives-l4','adjectives','l4-1'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
+      {jp:'おいしい', romaji:'oishii', en:'delicious / tasty', tags:['food-drink','taught','curated','food-adjective','genki','genki-1-2','te-food','tourist','L4','adjectives-l4','adjectives','l4-1'], dateAdded:'2026-08-01'},
       {jp:'デザート', romaji:'dezaato', en:'dessert', tags:['food-drink','untaught','curated','food-type','te-food','tourist'], altForm:'でざーと', source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
-      {jp:'ぎょうざ', romaji:'gyouza', en:'gyoza / dumplings', tags:['food-drink','taught','curated','food-type','L3','food-drink-l3','l3-1','te-food','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
+      {jp:'ぎょうざ', romaji:'gyouza', en:'gyoza / dumplings', tags:['food-drink','taught','curated','food-type','L3','food-drink-l3','l3-1','te-food','tourist'], dateAdded:'2026-08-01'},
       {jp:'にほんしゅ', romaji:'nihonshu', en:'Japanese sake / rice wine', tags:['food-drink','untaught','curated','drink','te-food','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
       {jp:'かつどん', romaji:'katsudon', en:'katsudon (pork cutlet rice bowl)', tags:['food-drink','untaught','curated','food-type','te-food','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
       {jp:'ラム', romaji:'ramu', en:'lamb', tags:['food-drink','untaught','curated','food-type','te-food','tourist'], altForm:'らむ', source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
@@ -1486,13 +1557,13 @@ window.JP_DRILL_VOCAB = {
       {jp:'ミルク', romaji:'miruku', en:'milk', tags:['food-drink','untaught','curated','drink','te-food','tourist'], altForm:'みるく', source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
       {jp:'みそしる', romaji:'misoshiru', en:'miso soup', tags:['food-drink','untaught','curated','food-type','te-food','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
       {jp:'なべ', romaji:'nabe', en:'nabe / hot pot', tags:['food-drink','untaught','curated','food-type','te-food','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
-      {jp:'たこ', romaji:'tako', en:'octopus', tags:['food-drink','taught','curated','food-type','L3','food-drink-l3','l3-1','te-food','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
+      {jp:'たこ', romaji:'tako', en:'octopus', tags:['food-drink','taught','curated','food-type','L3','food-drink-l3','l3-1','te-food','tourist'], dateAdded:'2026-08-01'},
       {jp:'おこのみやき', romaji:'okonomiyaki', en:'okonomiyaki (savoury pancake)', tags:['food-drink','untaught','curated','food-type','te-food','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
-      {jp:'おにぎり', romaji:'onigiri', en:'onigiri / rice ball', tags:['food-drink','untaught','curated','food-type','te-food','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
+      {jp:'おにぎり', romaji:'onigiri', en:'onigiri / rice ball', tags:['food-drink','taught','curated','food-type','te-food','tourist','L4','general-l4','l4-2'], dateAdded:'2026-08-01'},
       {jp:'ウーロンちゃ', romaji:'uuroncha', en:'oolong tea', tags:['food-drink','untaught','curated','drink','te-food','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
       {jp:'オレンジジュース', romaji:'orenji juusu', en:'orange juice', tags:['food-drink','untaught','curated','drink','te-food','tourist'], altForm:'おれんじじゅーす', source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
       {jp:'おやこどん', romaji:'oyakodon', en:'oyakodon (chicken & egg rice bowl)', tags:['food-drink','untaught','curated','food-type','te-food','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
-      {jp:'ぶたにく', romaji:'butaniku', en:'pork', tags:['food-drink','taught','curated','food-type','L3','food-drink-l3','l3-1','te-food','tourist'], altForm:'豚肉', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
+      {jp:'ぶたにく', romaji:'butaniku', en:'pork', tags:['food-drink','taught','curated','food-type','L3','food-drink-l3','l3-1','te-food','tourist'], altForm:'豚肉', altIsStandard:true, dateAdded:'2026-08-01'},
       {jp:'さけ', romaji:'sake', en:'salmon', tags:['food-drink','untaught','curated','food-type','te-food','tourist'], altForm:'鮭', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
       {jp:'さしみ', romaji:'sashimi', en:'sashimi / raw fish', tags:['food-drink','untaught','curated','food-type','te-food','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
       {jp:'たい', romaji:'tai', en:'sea bream', tags:['food-drink','untaught','curated','food-type','te-food','tourist'], altForm:'鯛', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
@@ -1502,16 +1573,16 @@ window.JP_DRILL_VOCAB = {
       // of all three.
       {jp:'べつべつに', romaji:'betsubetsuni', en:'separately (splitting the bill)', tags:['food-drink','untaught','curated','dining-phrase','te-food','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
       {jp:'ていしょく', romaji:'teishoku', en:'set meal', tags:['food-drink','untaught','curated','food-type','te-food','tourist'], altForm:'定食', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
-      {jp:'えび', romaji:'ebi', en:'shrimp / prawn', tags:['food-drink','taught','curated','food-type','L3','food-drink-l3','l3-1','te-food','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
+      {jp:'えび', romaji:'ebi', en:'shrimp / prawn', tags:['food-drink','taught','curated','food-type','L3','food-drink-l3','l3-1','te-food','tourist'], dateAdded:'2026-08-01'},
       {jp:'からい', romaji:'karai', en:'spicy', tags:['food-drink','untaught','curated','food-adjective','te-food','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
-      {jp:'いか', romaji:'ika', en:'squid', tags:['food-drink','taught','curated','food-type','L3','food-drink-l3','l3-1','te-food','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
+      {jp:'いか', romaji:'ika', en:'squid', tags:['food-drink','taught','curated','food-type','L3','food-drink-l3','l3-1','te-food','tourist'], dateAdded:'2026-08-01'},
       {jp:'あまい', romaji:'amai', en:'sweet', tags:['food-drink','untaught','curated','food-adjective','te-food','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
       // altForm added 2026-08-15 - たこ焼き seen on real signage (batch 6
       // part 2, Osaka hotel lobby food promo).
       {jp:'たこやき', romaji:'takoyaki', en:'takoyaki (octopus balls)', tags:['food-drink','untaught','curated','food-type','te-food','tourist'], altForm:'たこ焼き', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
       {jp:'てんどん', romaji:'tendon', en:'tempura rice bowl (tendon)', tags:['food-drink','untaught','curated','food-type','te-food','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
       {jp:'まぐろ', romaji:'maguro', en:'tuna', tags:['food-drink','untaught','curated','food-type','te-food','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
-      {jp:'やきとり', romaji:'yakitori', en:'yakitori (grilled chicken skewers)', tags:['food-drink','taught','curated','food-type','te-food','tourist','L3','food-drink-l3','l3-5'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
+      {jp:'やきとり', romaji:'yakitori', en:'yakitori (grilled chicken skewers)', tags:['food-drink','taught','curated','food-type','te-food','tourist','L3','food-drink-l3','l3-5'], dateAdded:'2026-08-01'},
       {jp:'はまち', romaji:'hamachi', en:'yellowtail', tags:['food-drink','untaught','curated','food-type','te-food','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
     ],
   },
@@ -1546,12 +1617,12 @@ window.JP_DRILL_VOCAB = {
       // evidenced copy) - stored (and drillable) there instead.
       {jp:'ホテル', romaji:'hoteru', en:'hotel', tags:['accommodation','untaught','curated','te-hotel','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
       {jp:'キーカード', romaji:'kii kaado', en:'key card', tags:['accommodation','untaught','curated','te-hotel','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
-      {jp:'にもつ', romaji:'nimotsu', en:'luggage', tags:['accommodation','taught','curated','airport','te-hotel','tourist','L3','general-l3','l3-6'], altForm:'荷物', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
+      {jp:'にもつ', romaji:'nimotsu', en:'luggage', tags:['accommodation','taught','curated','airport','te-hotel','tourist','L3','general-l3','l3-6'], altForm:'荷物', altIsStandard:true, dateAdded:'2026-08-01'},
       {jp:'まくら', romaji:'makura', en:'pillow', tags:['accommodation','untaught','curated','te-hotel','tourist'], altForm:'枕', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
       {jp:'よやく', romaji:'yoyaku', en:'reservation', tags:['accommodation','untaught','curated','te-hotel','tourist'], altForm:'予約', altIsStandard:true, seenAs:'予約 also labels the delayed-start timer button on a washing machine (Tokyu Stay Kyoto) - same underlying idea, "set this to happen later," not a separate word', source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
       {jp:'へやの ばんごう', romaji:'heya no bangou', en:'room number', tags:['accommodation','untaught','curated','te-hotel','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
       {jp:'シングルルーム', romaji:'shinguru ruumu', en:'single room', tags:['accommodation','untaught','curated','te-hotel','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
-      {jp:'タオル', romaji:'taoru', en:'towel', tags:['accommodation','taught','curated','te-hotel','L3','gifts-l3','l3-3','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
+      {jp:'タオル', romaji:'taoru', en:'towel', tags:['accommodation','taught','curated','te-hotel','L3','gifts-l3','l3-3','tourist'], dateAdded:'2026-08-01'},
       {jp:'ワイファイ', romaji:'waifai', en:'wifi', tags:['accommodation','untaught','curated','te-hotel','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
     ],
   },
@@ -1685,7 +1756,7 @@ window.JP_DRILL_VOCAB = {
     chars: 'じしん けが たいふう…',
     items: [
       {jp:'じこ', romaji:'jiko', en:'accident', tags:['emergency','untaught','curated','te-health','tourist'], altForm:'事故', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
-      {jp:'アレルギー', romaji:'arerugii', en:'allergy', tags:['emergency','taught','curated','L3','food-drink-l3','l3-1','te-health','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
+      {jp:'アレルギー', romaji:'arerugii', en:'allergy', tags:['emergency','taught','curated','L3','food-drink-l3','l3-1','te-health','tourist'], dateAdded:'2026-08-01'},
       {jp:'きゅうきゅうしゃ', romaji:'kyuukyuusha', en:'ambulance', tags:['emergency','untaught','curated','te-health','tourist'], altForm:'救急車', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
       {jp:'だいじょうぶですか', romaji:'daijoubu desu ka', en:'are you okay?', tags:['phrase','emergency','untaught','curated','te-phrases','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
       {jp:'じしん', romaji:'jishin', en:'earthquake', tags:['emergency','untaught','curated','te-health','tourist'], altForm:'地震', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
@@ -1705,7 +1776,7 @@ window.JP_DRILL_VOCAB = {
       {jp:'おなか', romaji:'onaka', en:'stomach', tags:['emergency','te-health','untaught','curated','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-10-11'},
       {jp:'のど', romaji:'nodo', en:'throat', tags:['emergency','te-health','untaught','curated','tourist'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-10-11'},
       {jp:'は', romaji:'ha', en:'tooth', tags:['emergency','te-health','untaught','curated','tourist'], altForm:'歯', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-10-11'},
-      {jp:'て', romaji:'te', en:'hand', tags:['emergency','te-health','taught','curated','tourist','L3','tools-l3','l3-5'], altForm:'手', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-10-11'},
+      {jp:'て', romaji:'te', en:'hand', tags:['emergency','te-health','taught','curated','tourist','L3','tools-l3','l3-5'], altForm:'手', altIsStandard:true, dateAdded:'2026-10-11'},
       {jp:'あし', romaji:'ashi', en:'foot / leg', tags:['emergency','te-health','untaught','curated','tourist'], altForm:'足', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-10-11'},
       {jp:'め', romaji:'me', en:'eye', tags:['emergency','te-health','untaught','curated','tourist'], altForm:'目', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-10-11'},
       {jp:'みみ', romaji:'mimi', en:'ear', tags:['emergency','te-health','untaught','curated','tourist'], altForm:'耳', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-10-11'},
@@ -1744,8 +1815,8 @@ window.JP_DRILL_VOCAB = {
     tagQuery: { all: ['weather'], none: ['tourist'] },  // tourist words live under the Tourist pill (2026-10-15)
     items: [
       {jp:'くもり', romaji:'kumori', en:'cloudy', tags:['weather','untaught','curated','te-weather','tourist'], altForm:'曇り', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
-      {jp:'さむい', romaji:'samui', en:'cold (weather)', tags:['weather','taught','curated','te-weather','tourist','L4','adjectives-l4','adjectives','l4-1'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
-      {jp:'あつい', romaji:'atsui', en:'hot (weather)', tags:['weather','taught','curated','te-weather','tourist','L4','adjectives-l4','adjectives','l4-1'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
+      {jp:'さむい', romaji:'samui', en:'cold (weather)', tags:['weather','taught','curated','te-weather','tourist','L4','adjectives-l4','adjectives','l4-1'], dateAdded:'2026-08-01'},
+      {jp:'あつい', romaji:'atsui', en:'hot (weather)', tags:['weather','taught','curated','te-weather','tourist','L4','adjectives-l4','adjectives','l4-1'], dateAdded:'2026-08-01'},
       {jp:'むしあつい', romaji:'mushiatsui', en:'humid', tags:['weather','untaught','curated','te-weather','tourist'], altForm:'蒸し暑い', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
       {jp:'あめ', romaji:'ame', en:'rain', tags:['weather','untaught','curated','te-weather','tourist'], altForm:'雨', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
       {jp:'ゆき', romaji:'yuki', en:'snow', tags:['weather','untaught','curated','te-weather','tourist'], altForm:'雪', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-08-01'},
@@ -1764,13 +1835,13 @@ window.JP_DRILL_VOCAB = {
       // after answering) - matches the kanji-general colours entries'
       // finding that all four season kanji are N4 (word itself is N5), same
       // jlptsensei.com verification approach, see that comment for detail.
-      {jp:'はる', romaji:'haru', en:'spring', tags:['weather','seasons','taught','curated','te-weather','tourist','L3','general-l3','l3-6'], altForm:'春', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-09-01'},
-      {jp:'なつ', romaji:'natsu', en:'summer', tags:['weather','seasons','taught','curated','te-weather','tourist','L3','general-l3','l3-6'], altForm:'夏', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-09-01'},
-      {jp:'あき', romaji:'aki', en:'autumn', tags:['weather','seasons','taught','curated','te-weather','tourist','L3','general-l3','l3-6'], altForm:'秋', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-09-01'},
-      {jp:'ふゆ', romaji:'fuyu', en:'winter', tags:['weather','seasons','taught','curated','te-weather','tourist','L3','general-l3','l3-6'], altForm:'冬', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-09-01'},
+      {jp:'はる', romaji:'haru', en:'spring', tags:['weather','seasons','taught','curated','te-weather','tourist','L3','general-l3','l3-6'], altForm:'春', altIsStandard:true, dateAdded:'2026-09-01'},
+      {jp:'なつ', romaji:'natsu', en:'summer', tags:['weather','seasons','taught','curated','te-weather','tourist','L3','general-l3','l3-6'], altForm:'夏', altIsStandard:true, dateAdded:'2026-09-01'},
+      {jp:'あき', romaji:'aki', en:'autumn', tags:['weather','seasons','taught','curated','te-weather','tourist','L3','general-l3','l3-6'], altForm:'秋', altIsStandard:true, dateAdded:'2026-09-01'},
+      {jp:'ふゆ', romaji:'fuyu', en:'winter', tags:['weather','seasons','taught','curated','te-weather','tourist','L3','general-l3','l3-6'], altForm:'冬', altIsStandard:true, dateAdded:'2026-09-01'},
       // Tourist essentials additions (2026-10-11) - New Year and Christmas (te-weather).
-      {jp:'おしょうがつ', romaji:'oshougatsu', en:'New Year (the holiday)', tags:['weather','seasons','te-weather','taught','curated','tourist','L3','occasions-l3','l3-4'], altForm:'お正月', altIsStandard:true, source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-10-11'},
-      {jp:'クリスマス', romaji:'kurisumasu', en:'Christmas', tags:['weather','seasons','te-weather','taught','curated','tourist','L3','occasions-l3','l3-4'], source: {location: 'Curated - added as a useful word (no specific sighting logged)'}, dateAdded:'2026-10-11'},
+      {jp:'おしょうがつ', romaji:'oshougatsu', en:'New Year (the holiday)', tags:['weather','seasons','te-weather','taught','curated','tourist','L3','occasions-l3','l3-4'], altForm:'お正月', altIsStandard:true, dateAdded:'2026-10-11'},
+      {jp:'クリスマス', romaji:'kurisumasu', en:'Christmas', tags:['weather','seasons','te-weather','taught','curated','tourist','L3','occasions-l3','l3-4'], dateAdded:'2026-10-11'},
     ],
   },
   'vocab-signage-warnings': {
@@ -2831,7 +2902,7 @@ window.JP_DRILL_VOCAB = {
       {jp:'なぜ', romaji:'naze', en:'why (more formal)', tags:['question-word','untaught','encountered'], source:{location:'Instagram (@tokyowords.jp)', date:'2026-08-20', file:'Screenshot_20260820-122400.jpg'}, dateAdded:'2026-08-22'},
       {jp:'どう', romaji:'dou', en:'how', tags:['question-word','taught','encountered','L4','general-l4','l4-1'], source:{location:'Instagram (@tokyowords.jp)', date:'2026-08-20', file:'Screenshot_20260820-122400.jpg'}, dateAdded:'2026-08-22'},
       {jp:'どっち', romaji:'dotchi', en:'which way / which one (of two)', tags:['question-word','untaught','encountered'], source:{location:'Instagram (@tokyowords.jp)', date:'2026-08-20', file:'Screenshot_20260820-122400.jpg'}, dateAdded:'2026-08-22'},
-      {jp:'どれ', romaji:'dore', en:'which one (of three or more)', tags:['question-word','untaught','encountered','genki','genki-1-2'], source:{location:'Instagram (@tokyowords.jp)', date:'2026-08-20', file:'Screenshot_20260820-122400.jpg'}, dateAdded:'2026-08-22'},
+      {jp:'どれ', romaji:'dore', en:'which one (of three or more)', tags:['question-word','taught','encountered','genki','genki-1-2','L4','general-l4','l4-3'], source:{location:'Instagram (@tokyowords.jp)', date:'2026-08-20', file:'Screenshot_20260820-122400.jpg'}, dateAdded:'2026-08-22'},
       {jp:'どうやって', romaji:'dou yatte', en:'how (do you do it) / how does it work', tags:['question-word','untaught','encountered'], source:{location:'Instagram (@tokyowords.jp)', date:'2026-08-20', file:'Screenshot_20260820-122400.jpg'}, dateAdded:'2026-08-22'},
       {jp:'どんな', romaji:'donna', en:'what kind of', tags:['question-word','taught','L3','frequency-l3','l3-2'], source:{location:'Instagram (@tokyowords.jp)', date:'2026-08-20', file:'Screenshot_20260820-122400.jpg'}, dateAdded:'2026-08-22'},
       {jp:'なにが', romaji:'nani ga', en:'what (as the subject)', tags:['question-word','untaught','encountered'], source:{location:'Instagram (@tokyowords.jp)', date:'2026-08-20', file:'Screenshot_20260820-122400.jpg'}, dateAdded:'2026-08-22'},
@@ -3044,15 +3115,31 @@ window.JP_DRILL_GROUPS = {
     // "tomorrow".
     tagQuery: { any: ['frequency', ['time-l2', 'time-l3']] }, // L2 + L3 time words as one group (2026-10-07)
   },
+  // VERBS, ADJECTIVES, LINKING WORDS (13 Nov 2026, Andrew): Core grammar
+  // words had become four different things in one (verbs, adjectives,
+  // question and place words, the L3 frequency words) and too big to drill
+  // usefully. Verbs and Adjectives are now Groups of their own, across the
+  // levels; question words and time words already had theirs. What was left
+  // - words that join a sentence together rather than name things - is
+  // Linking words, by its own tag, so later ones join just by being tagged
+  // `linking`. (The key stays theme-core-grammar: settings may name it.)
+  'theme-verbs': {
+    show: 'groups',
+    label: 'Verbs',
+    chars: 'たべます いきます みます…',
+    tagQuery: { any: ['verbs-l2', 'verbs-l3', 'verbs-l4'] },
+  },
+  'theme-adjectives': {
+    show: 'groups',
+    label: 'Adjectives',
+    chars: 'おおきい げんき あかい…',
+    tagQuery: 'adjectives',
+  },
   'theme-core-grammar': {
     show: 'groups',
-    label: 'Core grammar words',
-    chars: 'きます あたらしい ここ…',
-    // + frequency-l3 (2026-10-01): いつも/よく/ぜんぜん/それから/そして/なにも
-    // are sentence-building words in exactly this sense. L3 verbs need no
-    // tag of their own here - all are L2 verbs tagged forward, so verbs-l2
-    // already covers them.
-    tagQuery: { any: [['verbs-l2', 'verbs-l3'], ['adjectives-l2', 'adjectives-l3'], 'question-location', 'frequency-l3'] }, // adjectives-l3 added 2026-10-13 // verbs-l3 added 2026-10-06; all verbs one group (2026-10-07)
+    label: 'Linking words',
+    chars: 'それから そして もう…',
+    tagQuery: 'linking',
   },
   // BUG FIX (2026-08-31) - this card used to be hidden entirely unless Trip
   // vocabulary was switched on (applyShowTripVocabVisibility), even though

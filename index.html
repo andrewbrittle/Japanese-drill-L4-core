@@ -297,7 +297,7 @@
      HTML below for the full story - this switches just that one card from
      .group-card's default horizontal row to a column, so the two buttons
      stack under the description instead of squeezing it. */
-  #backup-scores-card, #private-vocab-card { flex-direction: column; align-items: stretch; gap: 0.6rem; }
+  #backup-scores-card, #private-vocab-card, #study-guides-card { flex-direction: column; align-items: stretch; gap: 0.6rem; }
 
   /* Select all / Random 20 side by side on the tile-selection screen - half
      the vertical space of two full-width cards. When Random 20 is hidden
@@ -555,6 +555,28 @@
   }
   .feedback.good { color: var(--green); }
   .feedback.bad { color: var(--red); }
+  .kanji-search-row { display: flex; gap: 8px; margin-top: 8px; }
+  .kanji-search-input { flex: 1; min-width: 0; font-size: 16px; padding: 10px 14px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface2); color: var(--text); }
+  .kanji-search-go { flex: 0 0 auto; }
+  .kanji-search-msg { font-size: 13px; color: var(--text-dim); margin-top: 6px; min-height: 0; }
+  /* Flashcards and Study (14 Nov 2026, from Kanji Cards) */
+  .say-reveal-btn { grid-column: 1 / -1; width: 100%; margin: 0; }
+  .say-answer-box { grid-column: 1 / -1; text-align: center; margin: 0.2rem 0 0.4rem; }
+  .say-answer { font-size: 30px; font-weight: 700; color: var(--accent); margin-bottom: 0.3rem; }
+  .card-back { text-align: left; }
+  .card-back .say-answer, .card-back .card-reading { text-align: center; }
+  .card-reading { font-size: 17px; color: var(--text-muted); margin-bottom: 0.4rem; }
+  .card-sec { margin-top: 0.7rem; }
+  .card-sec-t { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 0.3rem; }
+  .card-rds { display: flex; flex-wrap: wrap; gap: 6px; }
+  .card-rd { display: inline-flex; align-items: baseline; gap: 5px; padding: 4px 10px; border-radius: 99px; background: var(--surface2); font-size: 18px; }
+  .card-rd small, .card-wj small { font-size: 12px; color: var(--text-dim); }
+  .card-word { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px solid var(--border); font-size: 17px; }
+  .card-wj { display: inline-flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .card-wk { font-weight: 700; }
+  .card-we { color: var(--text-muted); font-size: 14px; text-align: right; }
+  .card-rate-row { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .card-rate .opt-rd { font-size: 15px; }
   .feedback-standard-note { font-size: 13px; font-weight: 700; color: var(--accent); margin-top: 0.35rem; font-family: 'BIZ UDPGothic', sans-serif; }
 
   .next-btn {
@@ -781,6 +803,28 @@
     .sb-stats { display: none; }
     #screen-sentence-builder .sb-head .settings-title { display: none; }
   }
+  /* The printed look (2026-11-10): on while printing (dsFitForPrint adds it
+     at beforeprint), so each sheet can be measured in it and shrunk to fit. */
+  #desk-sheets.ds-printlook { display: block; min-width: 0; width: auto; margin: 0; }
+  #desk-sheets.ds-printlook .ds-page { border: none; border-radius: 0; padding: 0; break-after: page; page-break-after: always; }
+  #desk-sheets.ds-printlook .ds-page:last-child { break-after: auto; page-break-after: auto; }
+  #desk-sheets.ds-printlook .ds-card { padding: 1px 3px; }
+  #desk-sheets.ds-printlook .ds-col { gap: 3px; }
+  /* Bigger print text (2026-10-13, Andrew: "quite small") - long words step down so columns keep their width. */
+  #desk-sheets.ds-printlook .ds-jp { font-size: 18px; line-height: 1.12; }
+  #desk-sheets.ds-printlook .ds-jp.long { font-size: 15px; }
+  #desk-sheets.ds-printlook .ds-jp.xlong { font-size: 12.5px; }
+  #desk-sheets.ds-printlook .ds-ro { font-size: 10.5px; }
+  #desk-sheets.ds-printlook .ds-en { font-size: 11px; font-weight: 600; }
+  #desk-sheets.ds-printlook .ds-group-head .ds-jp { font-size: 14px; }
+  #desk-sheets.ds-printlook .ds-group-head { padding: 0 6px; margin-top: 0; line-height: 1.25; }
+  #desk-sheets.ds-printlook .ds-verb .ds-jp { font-size: 15px; }
+  #desk-sheets.ds-printlook .ds-verb .ds-jp.xlong { font-size: 12px; }
+  #desk-sheets.ds-printlook .ds-end-jp { font-size: 14px; }
+  #desk-sheets.ds-printlook .ds-end-en { font-size: 10.5px; }
+  #desk-sheets.ds-printlook .ds-role { font-size: 12.5px; }
+  #desk-sheets.ds-printlook .ds-note { font-size: 10.5px; }
+  #desk-sheets.ds-printlook .ds-particle { font-size: 17px; }
   @media print {
     @page { size: A4 landscape; margin: 7mm; }
     html, body { background: #fff !important; color: #000 !important; }
@@ -788,33 +832,20 @@
     main { padding: 0 !important; display: block !important; }
     #screen-desk-sheets { display: block !important; max-width: none !important; }
     .ds-scroll { overflow: visible !important; }
-    #desk-sheets { display: block !important; min-width: 0 !important; width: auto !important; margin: 0 !important; }
-    .ds-page { width: auto !important; height: 194mm; border: none !important; border-radius: 0; padding: 0 !important; background: #fff !important; color: #000 !important; break-after: page; page-break-after: always; overflow: hidden; }
+    #desk-sheets { display: block !important; min-width: 0 !important; margin: 0 !important; }
+    /* Width, height and zoom: dsFitForPrint's, for each sheet. */
+    .ds-page { height: 194mm; border: none !important; border-radius: 0; padding: 0 !important; background: #fff !important; color: #000 !important; break-after: page; page-break-after: always; overflow: hidden; }
     .ds-page:last-child { break-after: auto; page-break-after: auto; }
     .ds-page, .ds-page * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .ds-head { background: #e4e4e4 !important; border-left-color: #555 !important; }
     .ds-num, .ds-particle { color: #000 !important; border-color: #333 !important; }
-    .ds-card { background: #fff !important; border-color: #aaa !important; border-left-color: #666 !important; padding: 1px 3px !important; }
-    .ds-col { gap: 3px !important; }
+    .ds-card { background: #fff !important; border-color: #aaa !important; border-left-color: #666 !important; }
     .ds-verb, .ds-group-head { background: #f0f0f0 !important; border-left-color: #666 !important; }
     .ds-ro, .ds-note, .ds-example, .ds-page-title span { color: #444 !important; }
     .ds-en, .ds-jp, .ds-role, .ds-page-title { color: #000 !important; }
-    /* Bigger print text (2026-10-13, Andrew: "quite small") - long words step down so columns keep their width. */
-    .ds-jp { font-size: 18px !important; line-height: 1.12 !important; }
-    .ds-jp.long { font-size: 15px !important; }
-    .ds-jp.xlong { font-size: 12.5px !important; }
-    .ds-ro { font-size: 10.5px !important; }
-    .ds-en { font-size: 11px !important; font-weight: 600; }
-    .ds-group-head .ds-jp { font-size: 14px !important; }
-    .ds-group-head { padding: 0 6px !important; margin-top: 0 !important; line-height: 1.25; }
-    .ds-verb .ds-jp { font-size: 15px !important; }
-    .ds-verb .ds-jp.xlong { font-size: 12px !important; }
     .ds-ends { background: #fff !important; border-color: #aaa !important; border-left-color: #666 !important; }
-    .ds-end-jp { font-size: 14px !important; color: #000 !important; }
-    .ds-end-en { font-size: 10.5px !important; color: #333 !important; }
-    .ds-role { font-size: 12.5px !important; }
-    .ds-note { font-size: 10.5px !important; }
-    .ds-particle { font-size: 17px !important; }
+    .ds-end-jp { color: #000 !important; }
+    .ds-end-en { color: #333 !important; }
   }
   #match-grammar-view { flex-direction: column; gap: 0.5rem; }
   .grammar-page-head { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-top: 0.9rem; }
@@ -824,7 +855,24 @@
   .nav-back:active { opacity: 0.6; }
   /* "You can turn this page off in Settings" line (2026-10-15) - top of the
      Tourist / Untaught lists and the Kanji page. */
+  /* The 500 kanji's card on the Kanji page, and the headings in By JLPT. */
+  .kanji-500-views { display: flex; gap: 8px; margin-top: 0.6rem; }
+  .kanji-500-view { flex: 1; padding: 8px 0; border-radius: 99px; border: 1px solid var(--accent); background: var(--accent-dim); color: var(--accent); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  /* The 500's sets as pills, as in Kanji Cards (2026-11-09). */
+  #kanji-view-swatch { margin: 0.6rem 0 1rem; }
+  #kanji-view-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .kanji-view-pill { padding: 8px 14px; border-radius: 99px; border: 1.5px solid var(--accent); background: transparent; color: var(--text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .kanji-view-pill:active { background: var(--accent-dim); }
   .tier-off-note { font-size: 12px; color: var(--text-muted); text-align: center; line-height: 1.4; margin: 0 0.5rem; }
+  /* The Kanji page's Topics heading, and seen kanji's marks (11 Nov 2026):
+     a dot = pointed out as kanji, a ring = seen in passing - as Kanji Cards. */
+  .kanji-section-head { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin: 0.2rem 0.3rem -0.2rem; }
+  .kana-ref-card.seen-pointed, .kana-ref-card.seen-passing { position: relative; }
+  .kana-ref-card.seen-pointed::after, .kana-ref-card.seen-passing::after { content: ''; position: absolute; top: 5px; right: 5px; width: 7px; height: 7px; border-radius: 50%; }
+  .kana-ref-card.seen-pointed::after { background: var(--accent); }
+  .kana-ref-card.seen-passing::after { border: 1.5px solid var(--accent); width: 5px; height: 5px; }
+  #kanji-view-note { font-size: 13px; color: var(--text-muted); text-align: center; line-height: 1.5; margin-top: 1rem; }
+  #kanji-view-note .seen-not { font-size: 18px; letter-spacing: 3px; color: var(--text); }
   /* Links on the Grammar page (2026-10-15): plain text colour rather than the
      gold/bold of other ref cards, so the gold headings stand out. The topic
      (before " — ") is bold; the explanation after it is lighter and grey. */
@@ -1435,6 +1483,9 @@
     padding: 0.8rem 0.9rem; margin-bottom: 0.9rem;
   }
   .proverb-sentence { margin-bottom: 1.2rem; }
+  /* Sentences to read (2026-11-17): the daily card's panel on a page. */
+  .read-sentence { --pc: var(--slot-3); margin-top: 0.4rem; padding: 1rem 0.9rem; }
+  .read-sentence .sg-jp { font-size: 22px; }
   .proverb-sentence-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--pc, var(--accent)); margin-bottom: 6px; }
   .sg-line { cursor: pointer; border-radius: var(--radius); padding: 2px 4px; }
   .sg-line + .sg-line { margin-top: 0.6rem; }
@@ -1477,6 +1528,78 @@
   .pt-blank { display: inline-block; min-width: 1.4em; border-bottom: 3px solid var(--accent); color: var(--green); text-align: center; }
   .pt-blank.filled { border-bottom-color: var(--green); }
   .vf-q-en { font-size: 14px; font-weight: 400; color: var(--text-dim); margin-top: 2px; }
+  /* STUDY GUIDES (2026-11-08) - ja/guides.js. Each Japanese word a block:
+     a faint background and a small gap so it's clear which word a finger is
+     on (and where Japanese words begin and end); particles and endings in
+     the accent colour. The padding makes the touch area a little bigger
+     than the visible block. */
+  /* Styled like the Instructions and What's new pages (2026-11-08, second
+     go): regular-weight text in the softer colour, bold kept for emphasis,
+     headings in the accent with a rule between sections, and up to 640px
+     wide on a wider screen. */
+  /* Third go (2026-11-09, Andrew comparing with the PDF): the Japanese
+     reads as ordinary text - the same size as the English, every line the
+     same height. The word blocks are drawn inside the line (an inline
+     highlight with an inset outline) so they never push lines apart; the
+     guide's own class names (gd-jp) so the sentence card's big .sg-jp
+     style no longer leaks in. Tables are drawn as tables. The guide may
+     turn to landscape (ROTATE_OK_SCREENS) and widens there. */
+  #screen-study-guide { max-width: 640px; }
+  @media (orientation: landscape) and (min-width: 700px) { #screen-study-guide { max-width: 860px; } }
+  .sg-body { font-size: 15px; font-weight: 400; line-height: 1.85; color: var(--text-muted); margin: 0.5rem 0 1rem; }
+  .sg-body strong { font-weight: 700; color: var(--text); }
+  .sg-body .sg-h2 { font-size: 19px; font-weight: 700; line-height: 1.4; color: var(--accent); border-top: 1px solid var(--border); padding-top: 1.4rem; margin: 2rem 0 0.7rem; }
+  .sg-body .sg-h2:first-child { border-top: none; padding-top: 0; margin-top: 0.5rem; }
+  .sg-body .sg-h3 { font-size: 16px; font-weight: 700; line-height: 1.45; margin: 1.5rem 0 0.4rem; color: var(--text); }
+  .sg-body .sg-p { margin: 0 0 0.9rem; }
+  .sg-body .sg-list { margin: 0 0 0.9rem; padding-left: 1.3rem; }
+  .sg-body .sg-ol { list-style: none; padding-left: 0.3rem; }
+  .sg-body .sg-sub { padding-left: 1.1rem; margin: 0.2rem 0; }
+  .sg-body .sg-li-empty { list-style: none; }
+  .sg-body li { margin: 0 0 0.5rem; }
+  .gd-jp { font-family: 'BIZ UDPGothic', sans-serif; font-size: 0.95em; font-weight: 400; color: var(--text); }
+  .sg-nb { white-space: nowrap; }
+  :root { --sg-fill: rgba(255,255,255,0.06); --sg-line: rgba(255,255,255,0.22); --sg-accent-line: rgba(232,201,122,0.45); }
+  :root[data-theme="light"] { --sg-fill: rgba(0,0,0,0.04); --sg-line: rgba(0,0,0,0.22); --sg-accent-line: rgba(169,116,15,0.45); }
+  .sg-w { display: inline; padding: 0.12em 0.2em; margin: 0 0.08em; border-radius: 4px; background: var(--sg-fill); box-shadow: inset 0 0 0 1px var(--sg-line); white-space: nowrap; -webkit-box-decoration-break: clone; box-decoration-break: clone; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .sg-w.sg-k-particle, .sg-w.sg-k-ending { background: var(--accent-dim); color: var(--accent); box-shadow: inset 0 0 0 1px var(--sg-accent-line); }
+  .sg-w .sg-end { color: var(--accent); }
+  .sg-w.tile-peeking { box-shadow: inset 0 0 0 2px var(--accent); }
+  .sg-table-wrap { overflow-x: auto; margin: 0.2rem 0 1rem; border: 1px solid var(--border); border-radius: 8px; }
+  .sg-table { border-collapse: collapse; font-size: 14px; line-height: 1.6; min-width: 100%; }
+  .sg-table th, .sg-table td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .sg-table tr:first-child th { border-top: none; }
+  .sg-table tr:last-child td { border-bottom: none; }
+  .sg-table th:first-child, .sg-table td:first-child { border-left: none; }
+  .sg-table th:last-child, .sg-table td:last-child { border-right: none; }
+  .sg-table th { background: var(--surface2); color: var(--text); font-weight: 600; }
+  .sg-table .gd-jp, .sg-table .sg-td-jp { white-space: nowrap; }
+  .sg-table-wrap.sg-more { -webkit-mask-image: linear-gradient(to right, #000 85%, rgba(0,0,0,0.25)); mask-image: linear-gradient(to right, #000 85%, rgba(0,0,0,0.25)); }
+  .sg-fold { border: 1px solid var(--border); border-radius: 10px; padding: 0.35rem 0.8rem; margin: 0.45rem 0; background: var(--surface); }
+  .sg-fold summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+  .sg-fold-body { padding-top: 0.3rem; }
+  #verb-forms-body .sg-end { color: var(--accent); }
+  .sg-forms-btn { display: block; margin: 0 auto 0.9rem; }
+  /* Read aloud (26 Nov 2026): the line being read, the piece being said,
+     and the bar of buttons at the bottom. */
+  .voice-row { display: grid; grid-template-columns: 1fr auto; gap: 6px 8px; align-items: center; margin-top: 10px; }
+  .voice-row label { grid-column: 1 / -1; font-size: 13px; color: var(--text-muted); }
+  .voice-row select { min-width: 0; width: 100%; background: var(--surface2); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px; font-size: 15px; font-family: inherit; }
+  .sg-read-open { display: block; margin: 0.2rem 0 0.6rem; }
+  .sg-reading-on .sg-read-open { visibility: hidden; }
+  .sg-reading-on .sg-body [data-u] { cursor: pointer; }
+  .sg-body .sg-reading { background: var(--accent-dim); border-radius: 6px; box-shadow: 0 0 0 5px var(--accent-dim); }
+  .sg-table tr.sg-reading { box-shadow: none; }
+  .sg-r.sg-speaking { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  #screen-study-guide.sg-reading-on { padding-bottom: 7rem; }
+  .sg-read-bar { display: none; position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 900; width: min(560px, calc(100% - 24px)); background: var(--surface2); border: 1px solid var(--border-hover); border-radius: 16px; box-shadow: 0 6px 24px rgba(0,0,0,0.35); padding: 6px 8px; }
+  .sg-read-bar.show { display: block; }
+  .sg-read-msg { font-size: 13px; color: var(--text-muted); text-align: center; padding: 4px 6px 2px; }
+  .sg-read-btns { display: flex; align-items: center; justify-content: space-between; gap: 2px; }
+  .sg-read-btns button { flex: 1 1 0; min-width: 0; height: 44px; display: flex; align-items: center; justify-content: center; background: transparent; border: none; border-radius: 10px; color: var(--text-muted); cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 700; padding: 0; }
+  .sg-read-btns button:active { background: var(--accent-dim); }
+  .sg-read-btns .sg-read-play { color: var(--accent); flex-grow: 1.4; }
+  .sg-read-btns .sg-read-speed { font-size: 13px; }
   .vf-note { font-size: 12px; color: var(--text-dim); margin: 0.5rem 0 0.9rem; line-height: 1.4; }
   /* Kana stroke-order bubble (2026-10-16, styles from the Kanji Strokes app). */
   .tile-peek-bubble.peek-kana { display: flex; align-items: center; gap: 12px; text-align: left; }
@@ -1641,11 +1764,12 @@
     <div class="group-card" id="backup-scores-card" style="cursor:default;">
       <div class="group-info">
         <div class="group-name">Back up my progress</div>
-        <div class="group-count">Saves your scores to a file you can restore later</div>
+        <div class="group-count">Saves your scores to a file you can restore later, here or on another device. Share sends it straight to Drive, email or another device. Restoring replaces the scores on this device.</div>
       </div>
       <button class="start-btn" onclick="downloadScoresBackup()">Download backup</button>
+      <button class="start-btn" onclick="shareScoresBackup()">Share backup</button>
       <button class="start-btn" onclick="triggerRestoreFilePicker()">Restore from backup</button>
-      <input type="file" id="restore-file-input" accept="application/json,.json" style="display:none;" onchange="handleRestoreFileSelected(event)">
+      <input type="file" id="restore-file-input" accept="application/json,.json,text/plain,.txt" style="display:none;" onchange="handleRestoreFileSelected(event)">
       <div class="backup-status-msg" id="backup-status-msg"></div>
     </div>
 
@@ -1659,6 +1783,29 @@
       <button class="start-btn" id="private-vocab-remove-btn" onclick="removePrivateVocab()" style="display:none;">Remove</button>
       <input type="file" id="private-vocab-input" accept="application/json,.json" style="display:none;" onchange="handlePrivateVocabSelected(event)">
       <div class="backup-status-msg" id="private-vocab-msg"></div>
+    </div>
+
+    <!-- Study guides (2026-11-08) - see ja/guides.js. -->
+    <div class="group-card" id="study-guides-card" style="cursor:default;">
+      <div class="group-info">
+        <div class="group-name">Study guides</div>
+        <div class="group-count" id="study-guides-status">Load the study guides file to read the class guides here, with help on every Japanese word. Kept on this device only.</div>
+      </div>
+      <button class="start-btn" onclick="triggerStudyGuidesPicker()">Load file</button>
+      <button class="start-btn" id="study-guides-remove-btn" onclick="removeStudyGuides()" style="display:none;">Remove</button>
+      <input type="file" id="study-guides-input" accept="application/json,.json" style="display:none;" onchange="handleStudyGuidesSelected(event)">
+      <div class="backup-status-msg" id="study-guides-msg"></div>
+    </div>
+
+    <!-- Voices (2026-11-26) - see ja/guides.js. -->
+    <div class="group-card" id="voices-card" style="cursor:default; flex-wrap:wrap;">
+      <div class="group-info">
+        <div class="group-name">Voices</div>
+        <div class="group-count">Browsers don't use the computer's own voice settings, so choose here. Kept on this device only.</div>
+        <div class="voice-row"><label for="voice-ja">Japanese</label><select id="voice-ja" onchange="voiceSet('ja')"></select><button type="button" class="start-btn" onclick="voiceTry('ja')">Try</button></div>
+        <div class="voice-row"><label for="voice-en">English (reading guides)</label><select id="voice-en" onchange="voiceSet('en')"></select><button type="button" class="start-btn" onclick="voiceTry('en')">Try</button></div>
+        <div class="backup-status-msg" id="voices-msg"></div>
+      </div>
     </div>
 
     <!-- Share card (2026-10-06): QR for this app + links to the sister apps.
@@ -1685,14 +1832,14 @@
 
     <div style="text-align:center; font-size:12px; color:var(--accent); margin-top:0.75rem;">Any problems: Andrew 07973 835165</div>
     <div style="text-align:center; font-size:11px; color:var(--text-dim); margin-top:0.5rem;">Kana stroke order from <a href="https://kanjivg.tagaini.net/" target="_blank" rel="noopener" style="color:inherit;">KanjiVG</a> © Ulrich Apel, CC BY-SA 3.0.</div>
-    <div style="text-align:center; font-size:12px; font-weight:600; color:var(--text-dim); margin-top:0.75rem;">L4 · v261106.001 · core test 2611081054</div>
+    <div style="text-align:center; font-size:12px; font-weight:600; color:var(--text-dim); margin-top:0.75rem;">L4 · v261126.002 · core test 2611262137</div>
   </div>
 
   <!-- Katakana settings screen -->
   <!-- Hiragana reference screen -->
   <div class="screen" id="screen-kana-selection">
     <div class="settings-title">Kana</div>
-    <div class="settings-sub">Tap a row to drill that set.<br>Inside, touch and hold any character to see its strokes.</div>
+    <div class="settings-sub">Tap a script to choose what to drill.<br>Inside, touch and hold any character to see its strokes.</div>
     <!-- Hiragana/Katakana merged into one index page here (2026-09-22,
          Andrew) - one nav pill instead of two, six rows instead of two
          in-screen pill-switchers. showHiraganaSelection/showKatakanaSelection
@@ -1700,80 +1847,32 @@
          Base and switching via an in-screen pill row (see the comment on
          those functions) - the two screens below are otherwise unchanged,
          just entered with a fixed section instead of a switchable one. -->
-    <div class="group-card cat-tile" id="kana-hiragana-base-card" onclick="showHiraganaSelection('base')" style="cursor:pointer;">
+    <div class="group-card cat-tile" id="kana-hiragana-card" onclick="showKanaPicker('hiragana')" style="cursor:pointer;">
       <div class="cat-tile-top"><div class="group-name">Hiragana</div></div>
-      <div class="cat-bar" id="kana-hiragana-base-swatch"></div>
+      <div class="cat-bar" id="kana-hiragana-swatch"></div>
     </div>
-    <div class="group-card cat-tile" id="kana-hiragana-diacritics-card" onclick="showHiraganaSelection('diacritics')" style="cursor:pointer;">
-      <div class="cat-tile-top"><div class="group-name">Hiragana — Dakuten / handakuten</div></div>
-      <div class="cat-bar" id="kana-hiragana-diacritics-swatch"></div>
-    </div>
-    <div class="group-card cat-tile" id="kana-hiragana-youon-card" onclick="showHiraganaSelection('youon')" style="cursor:pointer;">
-      <div class="cat-tile-top"><div class="group-name">Hiragana — Contracted</div></div>
-      <div class="cat-bar" id="kana-hiragana-youon-swatch"></div>
-    </div>
-    <div class="section-divider"></div>
-    <div class="group-card cat-tile" id="kana-katakana-base-card" onclick="showKatakanaSelection('base')" style="cursor:pointer;">
+    <div class="group-card cat-tile" id="kana-katakana-card" onclick="showKanaPicker('katakana')" style="cursor:pointer;">
       <div class="cat-tile-top"><div class="group-name">Katakana</div></div>
-      <div class="cat-bar" id="kana-katakana-base-swatch"></div>
-    </div>
-    <div class="group-card cat-tile" id="kana-katakana-diacritics-card" onclick="showKatakanaSelection('diacritics')" style="cursor:pointer;">
-      <div class="cat-tile-top"><div class="group-name">Katakana — Dakuten / handakuten</div></div>
-      <div class="cat-bar" id="kana-katakana-diacritics-swatch"></div>
-    </div>
-    <div class="group-card cat-tile" id="kana-katakana-youon-card" onclick="showKatakanaSelection('youon')" style="cursor:pointer;">
-      <div class="cat-tile-top"><div class="group-name">Katakana — Contracted</div></div>
-      <div class="cat-bar" id="kana-katakana-youon-swatch"></div>
+      <div class="cat-bar" id="kana-katakana-swatch"></div>
     </div>
   </div>
 
+  <!-- THE KANA PICKERS (2026-11-09): each script on one page, in the core's
+       character picker (core/picker.js; ja/kana.js, THE KANA PICKERS). -->
   <div class="screen" id="screen-hiragana-selection">
     <div class="settings-title" id="hiragana-selection-title">Hiragana</div>
-    <div class="settings-sub" id="hiragana-selection-sub">Tap a row to select it for drilling.</div>
-    <div class="vocab-ref-card" id="hiragana-voicing-ref-card" style="display:none;" onclick="showKanaVoicingReference('hiragana')">
+    <div class="settings-sub" id="hiragana-selection-sub">Tap characters, a row label for the whole row, or a section's Pick all. Hold one to see its strokes.</div>
+    <div class="vocab-ref-card" id="hiragana-voicing-ref-card" onclick="showKanaVoicingReference('hiragana')">
       <span>Dakuten &amp; handakuten sound shifts — reference</span><span class="vocab-ref-arrow">→</span>
     </div>
-    <div class="group-card emphasis" id="hiragana-select-all-card" onclick="toggleSelectAllHiragana()" style="cursor:pointer;">
-      <div class="group-info">
-        <div class="group-name" id="hiragana-select-all-label">Select all — Base</div>
-      </div>
-      <div style="font-size:20px; color:var(--text-muted);">→</div>
-    </div>
-    <div id="hiragana-grid-base"></div>
-    <div id="hiragana-grid-diacritics" style="display:none;"></div>
-    <div id="hiragana-grid-youon" style="display:none;"></div>
-    <div class="group-card" id="direction-card-ref-hira" onclick="toggleDirection()" style="cursor:pointer;">
-      <div class="group-info">
-        <div class="group-name" id="direction-name-ref-hira">Kana → romaji</div>
-        <div class="group-count" id="direction-sub-ref-hira">See a character, pick the reading. Tap to reverse.</div>
-      </div>
-      <div class="toggle"></div>
-    </div>
-    <button class="start-btn" id="hira-selection-drill-btn" onclick="drillHiraganaSelection()" disabled style="margin-top:0.5rem;">Drill with this selection</button>
+    <div id="hiragana-picker"></div>
   </div>
-
   <!-- Katakana reference screen -->
   <div class="screen" id="screen-katakana-selection">
     <div class="settings-title" id="katakana-selection-title">Katakana</div>
-    <div class="settings-sub" id="katakana-selection-sub">Tap a row to select it for drilling.</div>
-    <div class="vocab-ref-card" id="katakana-voicing-ref-card" style="display:none;" onclick="showKanaVoicingReference('katakana')">
+    <div class="settings-sub" id="katakana-selection-sub">Tap characters, a row label for the whole row, or a section's Pick all. Hold one to see its strokes.</div>
+    <div class="vocab-ref-card" id="katakana-voicing-ref-card" onclick="showKanaVoicingReference('katakana')">
       <span>Dakuten &amp; handakuten sound shifts — reference</span><span class="vocab-ref-arrow">→</span>
-    </div>
-    <div class="group-card emphasis" id="katakana-select-all-card" onclick="toggleSelectAllKatakana()" style="cursor:pointer;">
-      <div class="group-info">
-        <div class="group-name" id="katakana-select-all-label">Select all — Base</div>
-      </div>
-      <div style="font-size:20px; color:var(--text-muted);">→</div>
-    </div>
-    <div id="katakana-grid-base"></div>
-    <div id="katakana-grid-diacritics" style="display:none;"></div>
-    <div id="katakana-grid-youon" style="display:none;"></div>
-    <div class="group-card" id="direction-card-ref" onclick="toggleDirection()" style="cursor:pointer;">
-      <div class="group-info">
-        <div class="group-name" id="direction-name-ref">Kana → romaji</div>
-        <div class="group-count" id="direction-sub-ref">See a character, pick the reading. Tap to reverse.</div>
-      </div>
-      <div class="toggle"></div>
     </div>
     <div class="group-card" id="hiragana-answers-card-ref" onclick="toggleHiraganaOnKatakana()" style="cursor:pointer;">
       <div class="group-info">
@@ -1782,9 +1881,8 @@
       </div>
       <div class="toggle"></div>
     </div>
-    <button class="start-btn" id="kata-selection-drill-btn" onclick="drillKatakanaSelection()" disabled style="margin-top:0.5rem;">Drill with this selection</button>
+    <div id="katakana-picker"></div>
   </div>
-
   <!-- Kanji settings screen -->
   <!-- KANJI INDEX (2026-10-08) - same shape as Kana and Vocab: a list of
        cards, each opening its own selection screen, then Start. It used to be
@@ -1794,15 +1892,50 @@
   <div class="screen" id="screen-kanji-index">
     <div class="settings-title">Kanji</div>
     <div class="settings-sub">Tap a set to choose kanji to drill.</div>
+    <!-- KANJI PAGE (11 Nov 2026, from Andrew's mock-up): Seen in materials,
+         then Kanji cards, then the Topics with their own Random 20. -->
+    <div class="group-card cat-tile" id="kanji-seen-card" onclick="showKanjiView('seen')" style="cursor:pointer;">
+      <div class="cat-tile-top cat-tile-top-stack">
+        <div class="group-name">Seen in materials</div>
+        <div class="random-choice-desc" id="kanji-seen-desc">Kanji from the class handouts and homework</div>
+      </div>
+      <div class="cat-bar" id="kanji-index-swatch-seen"></div>
+    </div>
+    <!-- KANJI CARDS (2026-11-09; "The 500 kanji" until 11 Nov - the list may
+         grow): Kanji Cards' list, three ways through it (ja/kanji.js). Scores
+         shared with Kanji Cards. -->
+    <div class="group-card cat-tile kanji-500-card">
+      <div class="cat-tile-top cat-tile-top-stack">
+        <div class="group-name">Kanji cards</div>
+        <div class="random-choice-desc" id="kanji-cards-desc">Kanji Cards' list and scores</div>
+      </div>
+      <div class="cat-bar" id="kanji-index-swatch-500"></div>
+      <div class="kanji-500-views">
+        <button class="kanji-500-view" onclick="showKanjiView('order')">In order</button>
+        <button class="kanji-500-view" onclick="showKanjiView('part')">By part</button>
+        <button class="kanji-500-view" onclick="showKanjiView('jlpt')">By JLPT</button>
+      </div>
+      <!-- From Kanji Cards (14 Nov 2026): your weakest 20, 20 you haven't
+           tried, and search by meaning - each opens a set, all picked. -->
+      <div class="kanji-500-views">
+        <button class="kanji-500-view" id="kanji-weak-btn" onclick="showKanjiPick('weak')">Weakest 20</button>
+        <button class="kanji-500-view" id="kanji-untested-btn" onclick="showKanjiPick('untested')">Untested 20</button>
+      </div>
+      <form class="kanji-search-row" onsubmit="event.preventDefault(); showKanjiPick('search');">
+        <input type="search" id="kanji-search-input" class="kanji-search-input" placeholder="Search by meaning…" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button type="submit" class="kanji-500-view kanji-search-go">Search</button>
+      </form>
+      <div class="kanji-search-msg" id="kanji-search-msg"></div>
+    </div>
+    <div class="section-divider"></div>
+    <div class="kanji-section-head">Topics</div>
     <div class="group-card cat-tile" id="kanji-all-card" onclick="startRandomKanji()" style="cursor:pointer;">
       <div class="cat-tile-top cat-tile-top-stack">
-        <div class="group-name">Random 20 from all</div>
-        <div class="random-choice-desc">20 kanji from every set, weakest more often</div>
+        <div class="group-name">Random 20 from these topics</div>
+        <div class="random-choice-desc">20 from the topic sets below, weakest more often</div>
       </div>
       <div class="cat-bar" id="kanji-index-swatch-all"></div>
     </div>
-    <div class="tier-off-note">You can turn this page off in Settings (Show Kanji content).</div>
-    <div class="section-divider"></div>
     <div class="group-card cat-tile" data-kanji-section="numbers-time" onclick="showKanjiSectionSelection('numbers-time')" style="cursor:pointer;">
       <div class="cat-tile-top"><div class="group-name">Numbers</div></div>
       <div class="cat-bar" id="kanji-index-swatch-numbers-time"></div>
@@ -1835,17 +1968,37 @@
       <div class="cat-tile-top"><div class="group-name">Verbs</div></div>
       <div class="cat-bar" id="kanji-index-swatch-verbs"></div>
     </div>
+    <div class="tier-off-note">You can turn this page off in Settings (Show Kanji content).</div>
+  </div>
+
+  <!-- One way through the 500 kanji: its sets, each with its score bar. -->
+  <div class="screen" id="screen-kanji-view">
+    <div class="settings-title" id="kanji-view-title">Kanji</div>
+    <div class="settings-sub" id="kanji-view-sub">The same list and scores as Kanji Cards. Tap a set to choose kanji to drill.</div>
+    <div class="cat-bar" id="kanji-view-swatch"></div>
+    <div id="kanji-view-list"></div>
+    <div id="kanji-view-note"></div>
   </div>
 
   <div class="screen" id="screen-kanji-selection">
     <div class="settings-title" id="kanji-selection-title">Kanji</div>
     <div class="settings-sub">Tap a character to select it for drilling.</div>
 
-    <div class="group-card emphasis" id="kanji-select-all-card" onclick="toggleSelectAllKanji()" style="cursor:pointer;">
-      <div class="group-info">
-        <div class="group-name" id="kanji-select-all-label">Select all — Numbers</div>
+    <!-- Select all / Random 20 side by side, as on the word lists (12 Nov
+         2026, Andrew: big sets like Seen in materials were all-or-nothing). -->
+    <div class="tile-select-actions-row">
+      <div class="group-card" id="kanji-select-all-card" onclick="toggleSelectAllKanji()" style="cursor:pointer;">
+        <div class="group-info">
+          <div class="group-name" id="kanji-select-all-label">Select all</div>
+        </div>
+        <div style="font-size:20px; color:var(--text-muted);">→</div>
       </div>
-      <div style="font-size:20px; color:var(--text-muted);">→</div>
+      <div class="group-card" id="kanji-random-card" onclick="toggleRandomKanji()" style="cursor:pointer; display:none;">
+        <div class="group-info">
+          <div class="group-name" id="kanji-random-label">Random 20</div>
+        </div>
+        <div style="font-size:20px; color:var(--text-muted);">→</div>
+      </div>
     </div>
 
     <div id="kanji-grid-numbers-time"></div>
@@ -1865,6 +2018,21 @@
       <div class="toggle"></div>
     </div>
 
+    <!-- Flashcards and Study (14 Nov 2026, from Kanji Cards) -->
+    <div class="group-card" id="kanji-cards-card" onclick="toggleKanjiCardMode('cards')" style="cursor:pointer;">
+      <div class="group-info">
+        <div class="group-name">Flashcards</div>
+        <div class="group-count">See it, recall it, show the answer, then say how you did</div>
+      </div>
+      <div class="toggle"></div>
+    </div>
+    <div class="group-card" id="kanji-study-card" onclick="toggleKanjiCardMode('study')" style="cursor:pointer;">
+      <div class="group-info">
+        <div class="group-name">Study</div>
+        <div class="group-count">The answer shown with each one, nothing scored - for a first look</div>
+      </div>
+      <div class="toggle"></div>
+    </div>
     <button class="start-btn" id="kanji-selection-drill-btn" onclick="drillKanjiSelection()" disabled style="margin-top:0.5rem;">Drill with this selection</button>
   </div>
 
@@ -1961,6 +2129,21 @@
       <div class="toggle"></div>
     </div>
 
+    <!-- Flashcards and Study (14 Nov 2026, from Kanji Cards) -->
+    <div class="group-card" id="vocab-tile-cards-card" onclick="toggleVocabTileCardMode('cards')" style="cursor:pointer;">
+      <div class="group-info">
+        <div class="group-name">Flashcards</div>
+        <div class="group-count">See it, recall it, show the answer, then say how you did</div>
+      </div>
+      <div class="toggle"></div>
+    </div>
+    <div class="group-card" id="vocab-tile-study-card" onclick="toggleVocabTileCardMode('study')" style="cursor:pointer;">
+      <div class="group-info">
+        <div class="group-name">Study</div>
+        <div class="group-count">The answer shown with each one, nothing scored - for a first look</div>
+      </div>
+      <div class="toggle"></div>
+    </div>
     <button class="start-btn" id="vocab-tile-drill-btn" onclick="drillVocabTileSelection()" disabled style="margin-top:0.5rem;">Drill with this selection</button>
     <button class="btn-secondary" onclick="navBack()">← Back</button>
   </div>
@@ -2429,10 +2612,45 @@
     <div id="build-view" style="display:flex;"></div>
   </div>
 
+  <!-- SENTENCES TO READ (2026-11-17, Andrew): the daily card's sentence or
+       short exchange on its own page - another one at a tap - with the
+       romaji and English that can be switched off, to practise reading kana.
+       The daily card itself is unchanged. See renderReadSentence(). -->
+  <div class="screen" id="screen-read-sentence">
+    <div class="settings-title">Sentences to read</div>
+    <div class="settings-sub">A sentence or a short exchange from words and grammar you've been taught. Read the kana; tap a line to hear it.</div>
+    <div class="proverb-sentence read-sentence" id="read-sentence"></div>
+    <div class="ds-buttons" id="read-sentence-buttons"></div>
+    <button class="btn-secondary" onclick="navBack()">← Back</button>
+  </div>
+
   <div class="screen" id="screen-grammar">
     <div class="settings-title">Grammar</div>
     <div class="settings-sub">Every grammar note, newest first.</div>
     <div id="match-grammar-view" style="display:flex;"></div>
+  </div>
+
+  <!-- STUDY GUIDES (2026-11-08): one class study guide, every Japanese word
+       a block to hold for its romaji (slide for the meaning). See ja/guides.js. -->
+  <div class="screen" id="screen-study-guide">
+    <div class="settings-title" id="study-guide-title">Study guide</div>
+    <div class="settings-sub">Hold any Japanese word for its romaji; slide towards the bubble and let go for the meaning.</div>
+    <button type="button" class="ds-btn ds-btn-main sg-read-open" onclick="sgReaderOpen()">Read it to me</button>
+    <div class="sg-body" id="study-guide-body"></div>
+    <button class="btn-secondary" onclick="navBack()">← Back</button>
+    <!-- Read aloud (26 Nov 2026) - see ja/guides.js. Tap a line to read from it. -->
+    <div class="sg-read-bar" id="sg-read-bar">
+      <div class="sg-read-msg" id="sg-read-msg" style="display:none"></div>
+      <div class="sg-read-btns">
+        <button type="button" onclick="sgReaderSection(-1)" aria-label="Previous part" title="Previous part"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="5" x2="5" y2="19"/><polyline points="19 5 11 12 19 19"/></svg></button>
+        <button type="button" onclick="sgReaderStep(-1)" aria-label="Previous line" title="Previous line"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 5 8 12 15 19"/></svg></button>
+        <button type="button" class="sg-read-play" id="sg-read-play" onclick="sgReaderToggle()" aria-label="Play"></button>
+        <button type="button" onclick="sgReaderStep(1)" aria-label="Next line" title="Next line"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg></button>
+        <button type="button" onclick="sgReaderSection(1)" aria-label="Next part" title="Next part"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 5 13 12 5 19"/><line x1="19" y1="5" x2="19" y2="19"/></svg></button>
+        <button type="button" class="sg-read-speed" id="sg-read-speed" onclick="sgReaderSpeed()" aria-label="Speed" title="Speed">1×</button>
+        <button type="button" onclick="sgReaderClose()" aria-label="Stop reading" title="Stop reading"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      </div>
+    </div>
   </div>
 
   <!-- DESK SHEETS (2026-10-13): two printable A4 landscape pages - the
@@ -2472,28 +2690,33 @@
 </main>
 
 <!-- The course vocabulary (2026-10-08) - must load before the app script below. -->
-<script src="ja/vocab.js"></script>
-<script src="ja/grammar.js"></script>
-<script src="ja/kana-strokes.js"></script>
+<script src="ja/vocab.js?v=261126.002-2611262137"></script>
+<script src="ja/grammar.js?v=261126.002-2611262137"></script>
+<script src="ja/kana-strokes.js?v=261126.002-2611262137"></script>
 <script type="module">
-import ja from './lang/ja.js';
+import ja from './lang/ja.js?v=261126.002-2611262137';
 window.LANG = ja;
 </script>
-<script defer src="ui/en.js"></script>
-<script defer src="core/text.js"></script>
-<script defer src="ja/app.js"></script>
-<script defer src="core/core.js"></script>
-<script defer src="core/questions.js"></script>
-<script defer src="ja/numbers.js"></script>
-<script defer src="ja/forms.js"></script>
-<script defer src="ja/notes.js"></script>
-<script defer src="ja/reading.js"></script>
-<script defer src="ja/sentences.js"></script>
-<script defer src="ja/builder.js"></script>
-<script defer src="ja/daily.js"></script>
-<script defer src="ja/kana.js"></script>
-<script defer src="ja/kanji.js"></script>
-<script defer src="ja/legacy.js"></script>
-<script defer src="ja/questions.js"></script>
+<script defer src="ui/en.js?v=261126.002-2611262137"></script>
+<script defer src="core/text.js?v=261126.002-2611262137"></script>
+<script defer src="ja/app.js?v=261126.002-2611262137"></script>
+<script defer src="core/core.js?v=261126.002-2611262137"></script>
+<script defer src="core/picker.js?v=261126.002-2611262137"></script>
+<script defer src="core/questions.js?v=261126.002-2611262137"></script>
+<script defer src="ja/numbers.js?v=261126.002-2611262137"></script>
+<script defer src="ja/forms.js?v=261126.002-2611262137"></script>
+<script defer src="ja/notes.js?v=261126.002-2611262137"></script>
+<script defer src="ja/reading.js?v=261126.002-2611262137"></script>
+<script defer src="ja/sentences.js?v=261126.002-2611262137"></script>
+<script defer src="core/builder.js?v=261126.002-2611262137"></script>
+<script defer src="ja/builder.js?v=261126.002-2611262137"></script>
+<script defer src="ja/daily.js?v=261126.002-2611262137"></script>
+<script defer src="ja/guides.js?v=261126.002-2611262137"></script>
+<script defer src="ja/kana.js?v=261126.002-2611262137"></script>
+<script defer src="ja/kanji-500.js?v=261126.002-2611262137"></script>
+<script defer src="ja/kanji-seen.js?v=261126.002-2611262137"></script>
+<script defer src="ja/kanji.js?v=261126.002-2611262137"></script>
+<script defer src="ja/legacy.js?v=261126.002-2611262137"></script>
+<script defer src="ja/questions.js?v=261126.002-2611262137"></script>
 </body>
 </html>

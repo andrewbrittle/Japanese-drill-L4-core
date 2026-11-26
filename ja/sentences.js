@@ -3,6 +3,34 @@
 // gifts, invitations...), their questions and answers, and Being (X is Y).
 // The daily card, reading passages, desk sheets and the builder all draw
 // on it. Loaded before ja/legacy.js.
+//
+// SENTENCE OF THE DAY (2026-10-06) - builds a short sentence or a
+// question-and-answer pair from TAUGHT vocab only, using fixed patterns
+// whose slots each carry their own rules (tense, particles, which places
+// and times make sense together). Words are looked up by kana among taught
+// items (l3TaughtItem) so romaji always matches the drills; any word that
+// isn't found simply drops out of its pool. English is written per pattern
+// rather than derived from glosses, which aren't sentence-ready.
+//
+// Grammar used = what the course has covered: は topic, を object, に
+// destination / time / person met, で place of action / transport, と "with"
+// and "and", や "things like", の possession, から/まで with times,
+// frequency words (negative verb after あまり/ぜんぜん), ます / ません /
+// ました / ませんでした, です, and question words なに/どこ/だれ/いつ/なんじ.
+// Lesson 2 (2026-10-06) added どんな ("what kind of"), place で + verb
+// questions (どこ で…か / PLACE で なに を しますか), and my-family vs
+// someone-else's-family words (see SG_FAMILY / SG_MY_FAMILY).
+//
+// Kana is written with a space between every word AND before each particle
+// (ともだち は がっこう に いきます) so it lines up word-for-word with the
+// romaji - Andrew's request while continuous kana is still hard to parse.
+//
+// GROWING IT: each lesson, add the new taught words to the lists below
+// (verb objects/places, SG_DEST, SG_TIMES, SG_JOBS...) with any rule they
+// need, then generate a few thousand sentences in a headless browser
+// (sgRand can be swapped for a seeded generator) and read/scan them
+// before release - see the handover note. Untaught words are skipped
+// automatically, so adding ahead of the course is harmless.
 
 const SG_TIMES = {
   // tenses: which verb tenses the word can go with. span: 'day' (ordinary
@@ -817,7 +845,7 @@ function sgAdjSentence() {
 // 〜ですが、〜です: one good thing and one bad thing about the same topic.
 const SG_BUT_GOOD = ['おいしい', 'おもしろい', 'きれい', 'べんり', 'たのしい', 'やすい', 'しずか', 'にぎやか', 'あたらしい', 'ゆうめい', 'いい', 'すてき', 'かわいい'];
 
-const SG_BUT_BAD = ['たかい', 'むずかしい', 'ふるい', 'ちいさい', 'さむい', 'あつい', 'いそがしい'];
+const SG_BUT_BAD = ['たかい', 'むずかしい', 'ふるい', 'ちいさい', 'さむい', 'あつい', 'いそがしい', 'たいへん'];
 
 // Never "new, but old": opposites can't be joined with が.
 const SG_BUT_OPPOSITES = [['あたらしい', 'ふるい'], ['おおきい', 'ちいさい'], ['たかい', 'やすい'], ['しずか', 'にぎやか'], ['むずかしい', 'やさしい'], ['さむい', 'あつい'], ['いい', 'わるい']];
@@ -830,7 +858,10 @@ function sgButSentence() {
   if (!g) return null;
   const o = sgPick(g.objs);
   const pairs = [];
-  g.good.forEach(x => g.bad.forEach(y => { if (!SG_BUT_OPPOSITES.some(p => p.includes(x) && p.includes(y)) && beingAdjFits(o, x) && beingAdjFits(o, y)) pairs.push([x, y]); }));
+  // A "bad" word only with its bad meaning: たかい on a mountain is high, not
+  // expensive (12 Nov 2026: "Mount Fuji is expensive, but it is famous").
+  const badHere = y => !(BEING_THING_EN[y] || {})[o];
+  g.good.forEach(x => g.bad.forEach(y => { if (badHere(y) && !SG_BUT_OPPOSITES.some(p => p.includes(x) && p.includes(y)) && beingAdjFits(o, x) && beingAdjFits(o, y)) pairs.push([x, y]); }));
   if (!pairs.length) return null;
   let [a1, a2] = sgPick(pairs);
   if (sgChance(0.5)) [a1, a2] = [a2, a1];
@@ -840,7 +871,7 @@ function sgButSentence() {
   const seg = sgSeg(o, 'は', 'wa');
   const w1 = sgW(a1), w2 = sgW(a2);
   return [{ jp: `${seg.jp} ${w1.jp}ですが、 ${w2.jp}です。`, ro: sgCap(`${seg.ro} ${w1.ro} desu ga, ${w2.ro} desu.`),
-    en: sgCap(`${topicEn} ${be} ${beingAdjEn(a1)}, but ${pron} ${be} ${beingAdjEn(a2)}.`) }];
+    en: sgCap(`${topicEn} ${be} ${beingThingAdjEn(a1, o)}, but ${pron} ${be} ${beingThingAdjEn(a2, o)}.`) }];
 }
 
 function sgQA() {
@@ -1102,6 +1133,15 @@ function beingIForm(jp, ro, endIdx) {
 
 const BEING_NA = ['きれい', 'すてき'];
 
+// Colours that are nouns only (L4 Lesson 1): before a noun they take の -
+// みどりの シャツ - where あかい, あおい, しろい, くろい, きいろい, ちゃいろい are
+// い-adjectives (あかい かさ). Used in the adjective + noun sentences only.
+const BEING_COLOUR_NOUNS = ['みどり', 'むらさき', 'ピンク', 'オレンジ', 'グレー'];
+
+// What joins a describing word to its noun: な (しずかな まち), の for a colour
+// noun (みどりの シャツ), nothing for an い-word (あかい かさ).
+const beingLink = jp => isNaAdj(jp) ? ['な', 'na'] : BEING_COLOUR_NOUNS.includes(jp) ? ['の', 'no'] : ['', ''];
+
 const BEING_SKIP_JOBS = ['きょうし', 'しゃいん']; // two "teacher"s / vague
 
 const BEING_DEMONYM = { オーストラリア: 'Australian', ブラジル: 'Brazilian', カナダ: 'Canadian', ちゅうごく: 'Chinese', エジプト: 'Egyptian', フランス: 'French',
@@ -1110,17 +1150,42 @@ const BEING_DEMONYM = { オーストラリア: 'Australian', ブラジル: 'Braz
   タイ: 'Thai', イギリス: 'British', アメリカ: 'American', ベトナム: 'Vietnamese' };
 
 // Things to describe, and the describing words that suit them.
+// L4 Lesson 1 (2026-11-10): the class's colours, つまらない / わるい / ひくい,
+// and its things (やま, はな, ばんぐみ, テスト, まつり, たてもの, へや, おかし,
+// くに). adjNoun: the group's things also go in "これは あかい かさです"
+// (adjective + noun); colours: and take the noun-only colours with の
+// (みどりの シャツ); noun: the things are names, described with that noun
+// (ふじさんは たかい やまです).
 const BEING_THINGS = [
-  { objs: ['かばん', 'とけい', 'ぼうし', 'カップ', 'マグカップ', 'ハンカチ', 'シャツ', 'コート', 'ふく', 'くつ', 'さいふ'], adjs: ['あたらしい', 'ふるい', 'かわいい', 'かっこいい', 'きれい', 'すてき', 'あかい', 'しろい', 'いい'] },
-  { objs: ['くるま', 'いえ', 'じてんしゃ'], adjs: ['あたらしい', 'ふるい', 'かっこいい', 'きれい', 'すてき', 'すごい', 'あかい', 'しろい'] },
-  { objs: ['ほん', 'えいが', 'ドラマ', 'しんぶん', 'ざっし'], adjs: ['おもしろい', 'いい', 'すごい', 'ながい', 'みじかい', 'ふるい', 'あたらしい'] },
-  { objs: ['にんぎょう', 'ぬいぐるみ', 'え'], adjs: ['かわいい', 'きれい', 'すてき', 'ふるい', 'あたらしい'] },
+  { objs: ['かばん', 'とけい', 'ぼうし', 'カップ', 'マグカップ', 'ハンカチ', 'シャツ', 'コート', 'ふく', 'くつ', 'さいふ', 'かさ'], adjs: ['あたらしい', 'ふるい', 'かわいい', 'かっこいい', 'きれい', 'すてき', 'あかい', 'しろい', 'くろい', 'あおい', 'きいろい', 'ちゃいろい', 'いい'], adjNoun: true, colours: true },
+  { objs: ['くるま', 'いえ', 'じてんしゃ'], adjs: ['あたらしい', 'ふるい', 'かっこいい', 'きれい', 'すてき', 'すごい', 'あかい', 'しろい', 'くろい', 'あおい'], adjNoun: true, colours: true },
+  { objs: ['ほん', 'えいが', 'ドラマ', 'しんぶん', 'ざっし', 'ばんぐみ'], adjs: ['おもしろい', 'つまらない', 'いい', 'わるい', 'すごい', 'ながい', 'みじかい', 'ふるい', 'あたらしい'], adjNoun: true },
+  { objs: ['にんぎょう', 'ぬいぐるみ', 'え'], adjs: ['かわいい', 'きれい', 'すてき', 'ふるい', 'あたらしい', 'おもしろい'], adjNoun: true },
+  { objs: ['やま'], adjs: ['たかい', 'ひくい', 'きれい', 'ゆうめい', 'おおきい', 'ちいさい'], adjNoun: true },
+  { objs: ['ふじさん'], adjs: ['たかい', 'きれい', 'ゆうめい', 'おおきい'], noun: 'やま', place: true },
+  { objs: ['はな', 'ばら'], adjs: ['きれい', 'かわいい', 'すてき', 'あかい', 'しろい', 'きいろい'], adjNoun: true, colours: true },
+  { objs: ['たてもの', 'ビル'], adjs: ['たかい', 'ふるい', 'あたらしい', 'おおきい', 'ちいさい', 'ゆうめい', 'きれい'], adjNoun: true },
+  { objs: ['へや'], adjs: ['きれい', 'おおきい', 'ちいさい', 'しずか', 'あたらしい', 'ふるい', 'さむい', 'あつい'], adjNoun: true },
+  { objs: ['まつり'], adjs: ['にぎやか', 'おもしろい', 'ゆうめい', 'すごい', 'いい'], adjNoun: true },
+  { objs: ['くに'], adjs: ['おおきい', 'ちいさい', 'あつい', 'さむい', 'きれい', 'ゆうめい'], adjNoun: true },
   { objs: ['ビール', 'ジュース', 'みず', 'アイスコーヒー'], adjs: ['つめたい'] },
   // L4 (Lesson 8 preview, 2026-11-04): places, food, study and work.
   { objs: ['とうきょう', 'きょうと', 'おおさか', 'ロンドン', 'マンチェスター', 'まち'], adjs: ['にぎやか', 'しずか', 'きれい', 'ゆうめい', 'おおきい', 'ちいさい', 'ふるい', 'あたらしい', 'いい', 'さむい', 'あつい'], place: true },
   { objs: ['えき', 'こうえん', 'レストラン', 'デパート', 'がっこう'], adjs: ['にぎやか', 'しずか', 'きれい', 'べんり', 'おおきい', 'ちいさい', 'あたらしい', 'ふるい', 'ゆうめい'] },
-  { objs: ['すし', 'ケーキ', 'カレー', 'ピザ', 'パン', 'たべもの'], adjs: ['おいしい', 'たかい', 'やすい'] },
-  { objs: ['にほんご', 'えいご', 'しゅくだい', 'しごと'], adjs: ['むずかしい', 'やさしい', 'おもしろい', 'たのしい'] },
+  { objs: ['すし', 'ケーキ', 'カレー', 'ピザ', 'パン', 'たべもの', 'おかし', 'りょうり', 'おにぎり', 'やきとり', 'どらやき'], adjs: ['おいしい', 'たかい', 'やすい'] },
+  { objs: ['にほんご', 'えいご', 'しゅくだい', 'しごと', 'クラス'], adjs: ['むずかしい', 'やさしい', 'おもしろい', 'つまらない', 'たのしい', 'たいへん'] },
+  // L4 Lesson 3 (2026-11-24): the class's どうですか topics.
+  { objs: ['せいかつ'], adjs: ['たのしい', 'いそがしい', 'たいへん', 'おもしろい'] },
+  { objs: ['りょう'], adjs: ['あたらしい', 'ふるい', 'きれい', 'しずか', 'にぎやか', 'おおきい', 'ちいさい', 'べんり'] },
+  { objs: ['ロボット'], adjs: ['おもしろい', 'たかい', 'べんり', 'おおきい', 'ちいさい', 'あたらしい'], adjNoun: true },
+  { objs: ['テスト', 'しけん'], adjs: ['むずかしい', 'やさしい', 'ながい', 'みじかい'], adjNoun: true },
+  // L4 Lesson 2 (2026-11-17): the things the class asked about.
+  { objs: ['パソコン', 'けいたい'], adjs: ['べんり', 'あたらしい', 'ふるい', 'おおきい', 'ちいさい', 'たかい', 'やすい'], adjNoun: true },
+  { objs: ['じしょ', 'ペン'], adjs: ['いい', 'あたらしい', 'ふるい', 'おおきい', 'ちいさい', 'たかい', 'やすい'], adjNoun: true },
+  { objs: ['ちかてつ', 'しんかんせん'], adjs: ['べんり', 'きれい', 'たかい', 'やすい', 'あたらしい', 'ふるい'] },
+  { objs: ['ほっかいどう'], adjs: ['さむい', 'おおきい', 'きれい', 'ゆうめい'], place: true },
+  { objs: ['きゅうりょう'], adjs: ['たかい', 'やすい', 'いい'] },
+  { objs: ['ペット'], adjs: ['かわいい', 'おおきい', 'ちいさい', 'げんき'] },
 ];
 
 const BEING_PEOPLE_ADJS = ['おもしろい', 'かっこいい', 'きれい', 'すてき', 'かわいい', 'すごい', 'しんせつ', 'げんき', 'ひま', 'いそがしい', 'ハンサム', 'ゆうめい'];
@@ -1140,7 +1205,7 @@ const BEING_DEGREE = { とても: { ro: 'totemo', en: 'very' }, あまり: { ro:
 
 // English for an adjective (first meaning, before any comma or slash).
 // Topics whose English isn't "the" + the word list's first meaning.
-const BEING_TOPIC_EN = { にほんご: 'Japanese', えいご: 'English', しごと: 'work', しゅくだい: 'the homework', まち: 'the town' };
+const BEING_TOPIC_EN = { にほんご: 'Japanese', えいご: 'English', しごと: 'work', しゅくだい: 'the homework', まち: 'the town', ふじさん: 'Mount Fuji', くに: 'the country', きゅうりょう: 'the salary', りょうり: 'the food', せいかつ: 'life', りょう: 'the dormitory' };
 
 function beingTopicEn(o) {
   if (BEING_TOPIC_EN[o]) return BEING_TOPIC_EN[o];
@@ -1154,6 +1219,11 @@ const BEING_BIG_CITIES = ['とうきょう', 'ロンドン', 'おおさか'];
 const beingAdjFits = (o, a) => !(BEING_BIG_CITIES.includes(o) && ['ちいさい', 'しずか'].includes(a));
 
 const beingAdjEn = (jp, person) => (person && BEING_PEOPLE_EN[jp]) || adjEnWord((l3TaughtItem(jp) || { en: jp }).en);
+
+// Describing a thing: words whose first English meaning is the wrong one for
+// it - a mountain is たかい (high), not expensive.
+const BEING_THING_EN = { たかい: { やま: 'high', ふじさん: 'high', たてもの: 'tall', ビル: 'tall', きゅうりょう: 'high' }, やすい: { きゅうりょう: 'low' } };
+const beingThingAdjEn = (jp, thing) => (BEING_THING_EN[jp] || {})[thing] || beingAdjEn(jp);
 
 const beingEnWord = it => String(it.en || '').split(' / ')[0].replace(/\s*\(.*\)$/, '').trim();
 
@@ -1211,7 +1281,27 @@ function beingPick(opts = {}) {
   if (opts.degree && kind !== 'adj') kind = 'adj';
   if (opts.adjNoun) kind = 'adjnoun';
   let subj, topicWord = null, topicEn = null, comp, adj = null;
-  if (kind === 'adjnoun') {
+  // L4 Lesson 1: a thing (これは あかい かさです, これは みどりの シャツです) or a
+  // named one with its noun (ふじさんは たかい やまです).
+  const adjNounThings = kind === 'adjnoun' && !opts.person && sgW('これ') && sgChance(0.4)
+    ? BEING_THINGS.filter(g => g.adjNoun || g.noun).map(g => ({ g, objs: g.objs.filter(o => sgW(o) && !['くつ', 'ふく'].includes(o) && (!g.noun || sgW(g.noun))), adjs: g.adjs.filter(a => sgW(a)).concat(g.colours ? BEING_COLOUR_NOUNS.filter(c => sgW(c)) : []) })).filter(x => x.objs.length && x.adjs.length)
+    : [];
+  if (adjNounThings.length) {
+    const x = sgPick(adjNounThings), o = sgPick(x.objs), a = sgPick(x.adjs.filter(y => beingAdjFits(o, y)));
+    if (!a) return null;
+    if (x.g.noun) {
+      topicWord = o; topicEn = beingTopicEn(o);
+      subj = { segs: [sgSeg(o, 'は', 'wa')], en: topicEn, third: true, thing: true };
+      comp = { jp: x.g.noun, ro: sgW(x.g.noun).ro, en: beingEnWord(l3TaughtItem(x.g.noun)), noun: true };
+    } else {
+      topicWord = 'これ'; topicEn = 'this';
+      subj = { segs: [sgSeg('これ', 'は', 'wa')], en: 'this', third: true, thing: true };
+      comp = { jp: o, ro: sgW(o).ro, en: beingEnWord(l3TaughtItem(o)), noun: true };
+    }
+    adj = { jp: a, ro: sgW(a).ro, en: beingThingAdjEn(a, x.g.noun || o) };
+    // Not "very red", and a thing in front of you is now (not でした).
+    if (BEING_COLOUR_NOUNS.includes(a) || ['あかい', 'あおい', 'しろい', 'くろい', 'きいろい', 'ちゃいろい'].includes(a)) opts = Object.assign({}, opts, { degree: null });
+  } else if (kind === 'adjnoun') {
     // A person (+ ひと or their job) or a city (+ まち).
     if (!opts.person && sgChance(0.35) && sgW('まち')) {
       const cities = ['とうきょう', 'きょうと', 'おおさか', 'ロンドン', 'マンチェスター'].filter(c => sgW(c));
@@ -1240,13 +1330,13 @@ function beingPick(opts = {}) {
       }
     }
   } else if (kind === 'adj' && !opts.person && sgChance(0.65)) {
-    const groups = BEING_THINGS.map(g => ({ objs: g.objs.filter(o => sgW(o)), adjs: g.adjs.filter(a => sgW(a) && !(opts.needTime && !isNaAdj(a))), place: g.place })).filter(g => g.objs.length && g.adjs.length);
+    const groups = BEING_THINGS.map(g => ({ objs: g.objs.filter(o => sgW(o)), adjs: g.adjs.filter(a => sgW(a) && !(opts.needTime && !isNaAdj(a))), place: g.place, now: !!g.noun })).filter(g => g.objs.length && g.adjs.length);
     if (!groups.length) return null;
     const g = sgPick(groups), o = sgPick(g.objs), a = sgPick(g.adjs.filter(x => beingAdjFits(o, x)));
     if (!a) return null;
     topicWord = o; topicEn = beingTopicEn(o);
-    subj = { segs: [sgSeg(o, 'は', 'wa')], en: topicEn, third: true, thing: true };
-    comp = { jp: a, ro: sgW(a).ro, en: beingAdjEn(a) };
+    subj = { segs: [sgSeg(o, 'は', 'wa')], en: topicEn, third: true, thing: true, now: g.now };
+    comp = { jp: a, ro: sgW(a).ro, en: beingThingAdjEn(a, o) };
   } else {
     subj = sgSubject({ noTeacher: true });
     if (kind === 'adj') {
@@ -1269,7 +1359,7 @@ function beingPick(opts = {}) {
   // Time words: jobs only (with or without a describing word).
   const canTime = kind === 'job' || (kind === 'adjnoun' && comp.jobEn);
   const isI = kind === 'adj' && beingIsI(comp.jp);
-  let tense = kind === 'nation' ? 'hab' : sgPick(['hab', 'hab', 'hab', 'past']);
+  let tense = kind === 'nation' || subj.now ? 'hab' : sgPick(['hab', 'hab', 'hab', 'past']);
   let time = null;
   if (canTime) {
     const tr = sgRand();
@@ -1282,7 +1372,7 @@ function beingPick(opts = {}) {
   if (opts.needTime && !time) return null;
   const degree = opts.degree && (kind === 'adj' || kind === 'adjnoun') ? opts.degree : null;
   const neg = degree ? !!BEING_DEGREE[degree].neg : sgChance(0.25);
-  if (kind === 'adjnoun' && !time) tense = sgChance(0.2) ? 'past' : 'hab';
+  if (kind === 'adjnoun' && !time) tense = topicWord === 'これ' ? 'hab' : sgChance(0.2) ? 'past' : 'hab';
   return { mode: 'being', kind, subj, topicWord, topicEn, comp, adj, degree, time, tense, neg, isI };
 }
 
@@ -1302,7 +1392,7 @@ function beingBuild(w, st) {
   else if (topicOn) w.subj.segs.forEach(sg => parts.push({ slot: 0, jp: l3cJp(sg), ro: sg.ro }));
   if (st[1] === 'on' && w.time) parts.push({ slot: 1, jp: w.time.jp, ro: w.time.ro });
   if (w.degree) parts.push({ slot: 2, jp: w.degree, ro: BEING_DEGREE[w.degree].ro });
-  if (w.adj) { const na = isNaAdj(w.adj.jp); parts.push({ slot: 4, jp: w.adj.jp + (na ? 'な' : ''), ro: w.adj.ro + (na ? ' na' : '') }); }
+  if (w.adj) { const [lj, lr] = beingLink(w.adj.jp); parts.push({ slot: 4, jp: w.adj.jp + lj, ro: w.adj.ro + (lr ? ' ' + lr : '') }); }
   if (isI && endIdx >= 4) {
     const [fj, fr] = beingIForm(w.comp.jp, w.comp.ro, endIdx);
     parts.push({ slot: 5, jp: fj, ro: fr });

@@ -13,7 +13,30 @@
 
 // The badge over the question: what kind it is ("word reading", "small っ"),
 // or for kana and kanji, which group.
+// An adjective's kind, for its label and example (13 Nov 2026, Andrew: "it
+// would be useful to know in drilling that genki is a -na adjective"):
+// 'na' or 'i' for a word tagged adjectives (adj-na marks the な ones), else
+// nothing. The two behave differently - げんきな ひと, げんきじゃ ありません;
+// おおきい ひと, おおきくないです - which is what L4 Lesson 1 was about.
+function jaAdjKind(item) {
+  if (!item || !(item.tags || []).includes('adjectives')) return null;
+  return isNaAdj(item) ? 'na' : /い$/.test(item.jp) ? 'i' : null;
+}
+// Before a noun, and not: げんきな … · げんきじゃ ありません; おおきい … ·
+// おおきくないです (いい: よくないです).
+// (17 Nov 2026: じゃありません, as Lesson 2 teaches it, and the い-word's
+// stem from LANG.forms.adjIStem - かわいい had come out ✗ かわよくない.)
+function jaAdjExample(jp, kind) {
+  if (kind === 'na') return `${jp}な … · ${jp}じゃ ありません`;
+  return `${jp} … · ${LANG.forms.adjIStem(jp, '')[0]}くないです`;
+}
+function jaAdjNoteHtml(q) {
+  return q && q.disp === 'word' && q.adjKind
+    ? `<div class="feedback-standard-note">${q.adjKind === 'na' ? 'な' : 'い'}-adjective: ${markSmallKana(jaAdjExample(q.char, q.adjKind))}</div>`
+    : '';
+}
 function jaBadge(q) {
+  if (q.disp === 'word' && q.adjKind) return q.adjKind === 'na' ? 'な-adjective' : 'い-adjective';
   return q.disp === 'number' ? 'numbers' : q.disp === 'word' ? 'word reading' : q.disp === 'time' ? 'time reading' : q.disp === 'counter' ? 'counter reading' : q.disp === 'verbform' ? (q.adj ? 'adjective forms' : 'verb forms') : q.disp === 'particle' ? 'particles' : q.disp === 'sokuon' ? 'small っ' : (BADGE_LABELS[q.groupKey] || q.groupKey);
 }
 function jaBadgeClass(q) {
@@ -35,7 +58,7 @@ function jaFeedbackExtra(q) {
   const suppressHint = q.disp === 'word' && drillByMeaning;
   let hint = (q.hint && !suppressHint) ? ` (${q.hint})` : '';
   if (!hint && !q.altForm && (q.disp === 'kanji' || q.disp === 'survival')) {
-    const compoundWord = KANJI_COMPOUND[q.char + '|' + q.answer];
+    const compoundWord = q.cardN ? kanjiCardExample(KANJI_CARD_BY_N[q.cardN]) : KANJI_COMPOUND[q.char + '|' + q.answer];
     if (compoundWord) hint = ` (example: ${compoundWord})`;
   }
   const standardNote = (q.altIsStandard && q.altForm)
@@ -43,7 +66,7 @@ function jaFeedbackExtra(q) {
     : (q.altAfterAnswer && q.altForm)
     ? `<div class="feedback-standard-note">Also seen as: ${markSmallKana(q.altForm)}</div>`
     : '';
-  return hint + standardNote;
+  return hint + standardNote + jaAdjNoteHtml(q);
 }
 
 // How the right answer is shown after a miss: in hiragana when a katakana
@@ -164,7 +187,16 @@ function renderKanaKanjiQuestion(q, ui) {
 // spoken by its reading where one is known.
 ['kanji', 'survival'].forEach(id => registerJaType({
   id, render: renderKanaKanjiQuestion, missedItem: false,
-  scoreKey: q => q.char + '|' + q.answer,
+  // As a flashcard: the kanji, then Kanji Cards' back - meaning, readings,
+  // example words (ja/kanji.js).
+  cardFront: (q, { charDisplay }) => {
+    charDisplay.style.fontFamily = JP_FONT;
+    const len = [...q.char].length;
+    charDisplay.style.fontSize = len <= 2 ? '100px' : len === 3 ? '72px' : '56px';
+    charDisplay.innerHTML = markSmallKana(q.char);
+  },
+  cardBack: q => kanjiCardBackHtml(q),
+  scoreKey: q => kanjiScoreKey(q), // a single kanji: its Kanji Cards card (ja/kanji.js)
   speechText: q => KANJI_READINGS[q.char + '|' + q.answer] || q.char,
 }));
 
@@ -196,9 +228,19 @@ registerJaType({
       seenAs: item.seenAs,
       source: item.source,
       speakAs: item.speakAs,
+      adjKind: jaAdjKind(item),
     };
   },
   scoreKey: q => q.char + '|' + (q.answerEn || q.answer),
+  // A flashcard's back (14 Nov 2026): the other side and the reading, with
+  // the notes an answer brings (normally written, the な / い example).
+  cardBack: q => {
+    const main = vocabReversed
+      ? `<div class="say-answer jp-font">${markSmallKana(q.char)}</div>`
+      : `<div class="say-answer">${escapeHtmlText(q.answerEn)}</div>`;
+    const alt = q.altForm ? `<div class="feedback-standard-note">${q.altIsStandard ? 'Normally written' : 'Also seen as'}: ${markSmallKana(q.altForm)}</div>` : '';
+    return main + `<div class="card-reading">${escapeHtmlText(q.answerRomaji)}</div>` + alt + jaAdjNoteHtml(q);
+  },
   // Some words are ambiguous to a voice (骨: hone or kotsu), so they carry
   // the kana to say (speakAs).
   speechText: q => q.speakAs || q.char,

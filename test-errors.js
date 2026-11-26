@@ -1,4 +1,4 @@
-// Test builds only (publish.sh test adds this to the page): any error shows
+// Test builds only (publish.sh pt-test, bg-test and ja-test add this to the page): any error shows
 // in a red strip at the bottom of the screen, so a problem on a phone - where
 // there's no console to look at - can be screenshotted. Tap it to hide it.
 (function () {

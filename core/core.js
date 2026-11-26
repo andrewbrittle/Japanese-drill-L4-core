@@ -404,6 +404,7 @@ function resolveVocabCategory(key) {
     hasReference: true,
     noMeaningMode: false,
     isTheme: true,
+    about: theme.about, // a group's own explanation (16 Nov 2026: Portuguese's Colours)
   };
   return THEME_CACHE[key];
 }
@@ -699,6 +700,9 @@ function pickDistractorItems(pool, correctItem, count) {
     // Same spelling, different word (いま "now" / いま "living room", かい,
     // なん): as an option it would also be a right answer, so never offered.
     if (candidate !== correctItem && candidate.jp === correctItem.jp) continue;
+    // Same meaning, different word (あか / あかい, both "red"): also a right
+    // answer, so never offered either (13 Nov 2026, the Colours group).
+    if (candidate !== correctItem && candidate.en === correctItem.en) continue;
     if (!seen.has(val)) {
       seen.add(val);
       candidates.push(candidate);
@@ -730,6 +734,13 @@ const vocabTileReversedMode = {}; // categoryKey -> boolean, remembered independ
 const vocabTileTypeAnswerMode = {}; // same idea, for the typed-answer toggle (2026-09-22)
 const vocabTileListenMode = {}; // same idea, for the listening toggle (2026-10-07)
 const vocabTileSayMode = {}; // and for Say it out loud (2026-10-11)
+// Flashcards or Study (14 Nov 2026): categoryKey -> 'cards' | 'study' | none.
+const vocabTileCardMode = {};
+function toggleVocabTileCardMode(kind) {
+  const categoryKey = vocabTileCategory;
+  vocabTileCardMode[categoryKey] = vocabTileCardMode[categoryKey] === kind ? null : kind;
+  syncVocabTileModeToggles(categoryKey);
+}
 // categoryKey -> boolean. When true, a "Select random 20" pick is active: the
 // real selection (used for drilling) is a genuine random 20, but every tile
 // is shown as selected and made non-interactive, so there's no visual way to
@@ -796,6 +807,17 @@ function syncVocabTileModeToggles(categoryKey) {
   }
   const sayCard = document.getElementById('vocab-tile-say-card');
   if (sayCard) sayCard.classList.toggle('selected', sayOn);
+  // Flashcards and Study take the place of how you answer: typing, listening
+  // and Say it step aside while one is on (the direction still applies).
+  const cardMode = vocabTileCardMode[categoryKey];
+  [['vocab-tile-cards-card', 'cards'], ['vocab-tile-study-card', 'study']].forEach(([id, kind]) => {
+    const c = document.getElementById(id);
+    if (c) c.classList.toggle('selected', cardMode === kind);
+  });
+  if (cardMode) ['vocab-tile-type-answer-card', 'vocab-tile-listen-card', 'vocab-tile-say-card'].forEach(id => {
+    const c = document.getElementById(id);
+    if (c) c.classList.add('disabled');
+  });
 }
 
 // Maps a category key to the reference screen(s) shown on its tile-selection
@@ -846,6 +868,15 @@ function showVocabTileSelection(categoryKey) {
       });
       refLinks.appendChild(row);
     }
+    // A group can explain itself (cat.about: a few short paragraphs, shown
+    // under the title - 13 Nov 2026, Japanese's Colours: which colours are
+    // い-adjectives and which only nouns).
+    (cat.about || []).forEach(text => {
+      const p = document.createElement('div');
+      p.className = 'settings-sub cat-about';
+      p.innerHTML = displayWordHtml(text);
+      refLinks.appendChild(p);
+    });
   }
   syncTileSoundControls(categoryKey);
   buildVocabTileGrid(categoryKey);
@@ -886,7 +917,11 @@ function setLatestWordsRange(range) {
 const COLOUR_HUES = {
   red: [229, 72, 77], blue: [77, 136, 229], yellow: [229, 195, 46], green: [77, 199, 113],
   brown: [160, 104, 77], purple: [155, 89, 208], pink: [229, 77, 155], orange: [229, 138, 77],
+  grey: [165, 165, 165], indigo: [88, 86, 214],
 };
+// A group whose tiles carry their colour on the edge: Colours, and any group
+// marked colourTiles (Japanese's L4 Colours, 13 Nov 2026).
+const isColourTileGroup = key => key === 'vocab-colours' || !!(VOCAB[key] && VOCAB[key].colourTiles) || !!(THEMES[key] && THEMES[key].colourTiles);
 
 // Level-colour borders, for theme screens only (items pooled from several
 // source categories at once, so a tile's own level isn't otherwise visible).
@@ -1167,7 +1202,7 @@ function buildVocabTileGrid(categoryKey) {
     // selected regardless of whether it's actually one of the 20 - that's
     // the whole point (no clue which ones are really included).
     const isSelected = randomMode || selected.has(idx);
-    if (categoryKey === 'vocab-colours') {
+    if (isColourTileGroup(categoryKey)) {
       tile.style.borderWidth = '3px';
       tile.classList.add('colour-tile');
       if (!isSelected) {
@@ -1203,7 +1238,7 @@ function buildVocabTileGrid(categoryKey) {
 // its own hue/confidence style, theme tiles use their source level's colour,
 // everything else has no special resting border at all.
 function applyRestingTileBorder(categoryKey, item, tileEl) {
-  if (categoryKey === 'vocab-colours') {
+  if (isColourTileGroup(categoryKey)) {
     const scoreKey = item.jp + '|' + item.en;
     const borderColor = colourBorderStyle(item.en, displayScore(kanaScores[scoreKey]));
     if (borderColor) tileEl.style.borderColor = borderColor;
@@ -1369,8 +1404,11 @@ function drillVocabTileSelection() {
       const same = distractorPool.filter(i => i.dividerGroup === item.dividerGroup);
       if (same.length >= 4) pool = same;
     }
-    return buildWordQuestion(item, pool, item.groupKey || categoryKey);
+    const q = buildWordQuestion(item, pool, item.groupKey || categoryKey);
+    if (vocabTileCardMode[categoryKey]) q.cardMode = vocabTileCardMode[categoryKey];
+    return q;
   });
+  if (vocabTileCardMode[categoryKey]) { sayMode = false; typeAnswerMode = false; listenMode = false; }
   lastSettingsScreen = 'vocab-tile-selection';
   startDrill(shuffle(customDeck));
 }
@@ -1595,8 +1633,18 @@ function drillMissed() {
   const missedSet = new Set(missed);
   // Questions the app builds again itself (APP.rebuildMissed - Japanese's
   // kana and kanji), then the ones kept as they were asked.
-  const rebuilt = APP.rebuildMissed ? APP.rebuildMissed(missedSet) : [];
-  startDrill(shuffle([...rebuilt, ...missedItems.filter(q => missedSet.has(q.char + '|' + q.answer))]));
+  // A question kept as it was asked wins: its key can also match something
+  // the app would rebuild (16 Nov 2026: the word に "at" missed in Time words
+  // brought back the kana に too - both are に|ni - so it came up twice).
+  const kept = missedItems.filter(q => missedSet.has(q.char + '|' + q.answer));
+  const keptKeys = new Set(kept.map(q => q.char + '|' + q.answer));
+  const rebuilt = (APP.rebuildMissed ? APP.rebuildMissed(missedSet) : []).filter(q => !keptKeys.has(q.char + '|' + q.answer));
+  const again = [...rebuilt, ...kept];
+  if (!again.length) return; // never an empty drill
+  // Missed flashcards come back as flashcards (a rebuilt question starts plain).
+  const cardMode = (deck.find(q => q.cardMode) || {}).cardMode;
+  if (cardMode) again.forEach(q => { q.cardMode = cardMode; });
+  startDrill(shuffle(again));
 }
 
 const SPEECH_SUPPORTED = ('speechSynthesis' in window);
@@ -1985,12 +2033,47 @@ function showSettingsScreen() {
 
 /* ---------- Confidence tracking (on-device only, no sync) ---------- */
 const KANA_SCORE_KEY = APP.storagePrefix + 'KanaScores';
+
+// LINKED SCORES (2026-11-09, the kanji joining-up): an app can share some
+// scores with another app on the same site (APP.linkedScores: { prefix,
+// storageKey }). Every score key starting with the prefix - Japanese's
+// 'card:<n>' - is read from and written to that other app's store (Kanji
+// Cards' kanjiCardsScores, keyed by the card id), so a drill in either app
+// moves the same score. Everything else reads kanaScores exactly as before:
+// the store below is wrapped, not changed, and listing it (backups, counts)
+// still sees only this app's own keys. A change made in the other app in
+// another tab is picked up as it happens (the storage event).
+const LINKED_SCORES = APP.linkedScores || null;
+let linkedScores = {};
+function loadLinkedScores() {
+  if (!LINKED_SCORES) return;
+  try { linkedScores = JSON.parse(localStorage.getItem(LINKED_SCORES.storageKey)) || {}; } catch (e) { linkedScores = {}; }
+}
+function saveLinkedScores() {
+  if (!LINKED_SCORES) return;
+  try { localStorage.setItem(LINKED_SCORES.storageKey, JSON.stringify(linkedScores)); } catch (e) { /* storage full or blocked */ }
+}
+function linkScoreStore(store) {
+  if (!LINKED_SCORES || typeof Proxy === 'undefined') return store;
+  const pre = LINKED_SCORES.prefix;
+  const linked = k => typeof k === 'string' && k.startsWith(pre);
+  return new Proxy(store, {
+    get: (t, k) => linked(k) ? linkedScores[k.slice(pre.length)] : t[k],
+    set: (t, k, v) => { if (linked(k)) { linkedScores[k.slice(pre.length)] = v; saveLinkedScores(); } else t[k] = v; return true; },
+    has: (t, k) => linked(k) ? k.slice(pre.length) in linkedScores : k in t,
+    deleteProperty: (t, k) => { if (linked(k)) { delete linkedScores[k.slice(pre.length)]; saveLinkedScores(); } else delete t[k]; return true; },
+  });
+}
+loadLinkedScores();
+if (LINKED_SCORES) window.addEventListener('storage', e => { if (e.key === LINKED_SCORES.storageKey) loadLinkedScores(); });
+
 let kanaScores = {};
 try {
   kanaScores = JSON.parse(localStorage.getItem(KANA_SCORE_KEY)) || {};
 } catch (e) {
   kanaScores = {};
 }
+kanaScores = linkScoreStore(kanaScores);
 
 // One-off migration (2026-09-01): every entry used to be a bare number.
 // DECAY (see decayedScore() below) needs to know when a score was last
@@ -2030,21 +2113,54 @@ function saveKanaScores() {
 // mutates kanaScores on load but only reaches localStorage on the next
 // actual score write), so reading kanaScores directly is what guarantees
 // the file always reflects the current shape.
-function downloadScoresBackup() {
+function backupFileData() {
   // With the sentence builder's part scores, where the app has a builder.
   const parts = typeof sbParts !== 'undefined' ? { __parts: sbParts, __partsR: sbPartsR } : {};
-  const data = JSON.stringify(Object.assign({}, kanaScores, parts));
-  const blob = new Blob([data], { type: 'application/json' });
+  // And the scores shared with another app (Japanese: the kanji, shared with
+  // Kanji Cards), so one backup holds everything this app drills.
+  if (LINKED_SCORES) parts.__linked = linkedScores;
+  return JSON.stringify(Object.assign({}, kanaScores, parts));
+}
+// Dated to the minute, so several backups in a day (testing on the laptop
+// from the same starting scores, again and again) can be told apart.
+function backupFileName() {
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  return `${APP.backupName}-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.json`;
+}
+
+function downloadScoresBackup() {
+  const blob = new Blob([backupFileData()], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  const today = new Date().toISOString().slice(0, 10);
   a.href = url;
-  a.download = `${APP.backupName}-${today}.json`;
+  a.download = backupFileName();
   document.body.appendChild(a);
   a.click();
   a.remove();
   URL.revokeObjectURL(url);
   showBackupStatus(tx('backup.downloaded'), false);
+}
+
+// SHARE (12 Nov 2026, Andrew): the same file, handed to the phone's share
+// sheet - Drive, OneDrive, Synology, email, Nearby Share - so it's on the
+// other device in a tap or two (laptop testing; drilling the landscape
+// exercises there and bringing the scores back). Where a browser can't
+// share files, it's an ordinary download.
+// Shared as a .txt file: Chrome on Android shares only some kinds of file
+// (pictures, sound, video, PDF, plain text) and refuses .json, so the first
+// version fell back to a download every time (Andrew, 12 Nov). The contents
+// are the same JSON; Restore takes .txt as well as .json.
+async function shareScoresBackup() {
+  const name = backupFileName().replace(/\.json$/, '.txt');
+  let file;
+  try { file = new File([backupFileData()], name, { type: 'text/plain' }); } catch (e) { file = null; }
+  if (!file || !navigator.canShare || !navigator.canShare({ files: [file] })) { downloadScoresBackup(); return; }
+  try {
+    await navigator.share({ files: [file], title: name });
+    showBackupStatus(tx('backup.shared'), false);
+  } catch (e) {
+    if (e && e.name !== 'AbortError') downloadScoresBackup(); // cancelled: nothing to do
+  }
 }
 
 function triggerRestoreFilePicker() {
@@ -2074,7 +2190,7 @@ function handleRestoreFileSelected(event) {
       showBackupStatus(tx('backup.notValid'), true);
       return;
     }
-    if (!window.confirm(tx('backup.confirmRestore'))) return;
+    if (!window.confirm(tx('backup.confirmRestore', { name: file.name }))) return;
     // The builder's part scores (2026-11-08: Portuguese's backups now carry
     // them too), and an old Japanese backup's production score, now retired.
     if (typeof sbParts !== 'undefined') {
@@ -2082,7 +2198,16 @@ function handleRestoreFileSelected(event) {
       if (parsed.__partsR && typeof parsed.__partsR === 'object') sbPartsR = parsed.__partsR;
       sbSaveParts();
     }
-    delete parsed.__prod; delete parsed.__parts; delete parsed.__partsR;
+    // Shared scores are merged, not replaced: the other app may have moved
+    // them since the backup, so for each one the more recent wins.
+    if (LINKED_SCORES && parsed.__linked && typeof parsed.__linked === 'object') {
+      Object.keys(parsed.__linked).forEach(k => {
+        const b = parsed.__linked[k], cur = linkedScores[k];
+        if (b && typeof b === 'object' && (!cur || (b.lastSeen || 0) > (cur.lastSeen || 0))) linkedScores[k] = b;
+      });
+      saveLinkedScores();
+    }
+    delete parsed.__prod; delete parsed.__parts; delete parsed.__partsR; delete parsed.__linked;
     // Same bare-number -> {score,lastSeen} normalisation the app runs on
     // load (see above KANA_SCORE_KEY) - cheap and idempotent, and protects
     // against restoring an old-shape export without duplicating the whole
@@ -2092,7 +2217,7 @@ function handleRestoreFileSelected(event) {
         parsed[key] = { score: parsed[key], lastSeen: Date.now() };
       }
     });
-    kanaScores = parsed;
+    kanaScores = linkScoreStore(parsed);
     saveKanaScores();
     showBackupStatus(tx('backup.restored'), false);
   };
