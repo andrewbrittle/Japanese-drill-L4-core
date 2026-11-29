@@ -400,7 +400,6 @@ window.addEventListener('resize', () => {
 // English sentence with a word in italics isn't cut in three.
 const SG_READ = { units: [], segs: [], joinJa: null };   // filled by renderStudyGuide
 const SG_READ_SPEED_KEY = APP.storagePrefix + 'GuideReadSpeed';
-const SG_READ_SPEEDS = [1, 0.85, 0.7, 1.15];
 let sgRead = null;   // { pos, playing, gen, el, segKey, utter, lock } while the bar is open
 
 // One piece to say: which line, and its text and language. Returns its
@@ -432,7 +431,7 @@ function sgReadSeg(u, x) {
 }
 
 function sgReadSpeed() {
-  try { const v = parseFloat(localStorage.getItem(SG_READ_SPEED_KEY)); if (SG_READ_SPEEDS.includes(v)) return v; } catch (e) { /* private mode */ }
+  try { const v = parseFloat(localStorage.getItem(SG_READ_SPEED_KEY)); if (PLAY_SPEEDS.includes(v)) return v; } catch (e) { /* private mode */ }
   return 1;
 }
 
@@ -516,7 +515,7 @@ function sgReaderOpen() {
   if (!sgRead) {
     sgRead = { pos: sgReadFind(0, 1), playing: false, gen: 0, el: null, segKey: null, utter: null, lock: null };
     document.getElementById('screen-study-guide').classList.add('sg-reading-on');
-    document.getElementById('sg-read-bar').classList.add('show');
+    document.getElementById('play-bar').classList.add('show');
   }
   sgReaderSync();
   sgReaderPlay();
@@ -529,23 +528,23 @@ function sgReaderClose() {
   sgRead = null;
   const sc = document.getElementById('screen-study-guide');
   if (sc) sc.classList.remove('sg-reading-on');
-  const bar = document.getElementById('sg-read-bar');
+  const bar = document.getElementById('play-bar');
   if (bar) bar.classList.remove('show');
 }
 
 function sgReaderMsg(text) {
-  const m = document.getElementById('sg-read-msg');
+  const m = document.getElementById('play-msg');
   if (m) { m.textContent = text || ''; m.style.display = text ? '' : 'none'; }
 }
 
 function sgReaderSync() {
   if (!sgRead) return;
-  const btn = document.getElementById('sg-read-play');
+  const btn = document.getElementById('play-play');
   if (btn) {
-    btn.innerHTML = sgRead.playing ? SG_ICON.pause : SG_ICON.play;
+    btn.innerHTML = sgRead.playing ? PLAY_ICON.pause : PLAY_ICON.play;
     btn.setAttribute('aria-label', sgRead.playing ? 'Pause' : 'Play');
   }
-  const sp = document.getElementById('sg-read-speed');
+  const sp = document.getElementById('play-speed');
   if (sp) sp.textContent = sgReadSpeed() + '×';
 }
 
@@ -570,20 +569,12 @@ function sgReadLight(u, segN) {
 // line is near an edge, so it doesn't jump about while you read.
 function sgReadScrollTo(el) {
   const r = el.getBoundingClientRect();
-  const bar = document.getElementById('sg-read-bar');
+  const bar = document.getElementById('play-bar');
   const bottom = window.innerHeight - (bar ? bar.offsetHeight : 0) - 24;
   if (r.top < 70 || r.bottom > bottom) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
 }
 
-async function sgReadWake(on) {
-  if (!sgRead) return;
-  try {
-    if (on && !sgRead.lock && navigator.wakeLock) {
-      sgRead.lock = await navigator.wakeLock.request('screen');
-      if (!sgRead || !sgRead.playing) { sgRead && sgRead.lock && sgRead.lock.release(); if (sgRead) sgRead.lock = null; }
-    } else if (!on && sgRead.lock) { const l = sgRead.lock; sgRead.lock = null; l.release(); }
-  } catch (e) { /* no wake lock here - the screen may dim on its own */ }
-}
+function sgReadWake(on) { return playWake(sgRead, on); }  // core/playthrough.js
 
 function sgReaderPlay() {
   if (!sgRead) return;
@@ -640,8 +631,8 @@ function sgReaderSection(step) {
 }
 
 function sgReaderSpeed() {
-  const i = SG_READ_SPEEDS.indexOf(sgReadSpeed());
-  try { localStorage.setItem(SG_READ_SPEED_KEY, String(SG_READ_SPEEDS[(i + 1) % SG_READ_SPEEDS.length])); } catch (e) { /* private mode */ }
+  const i = PLAY_SPEEDS.indexOf(sgReadSpeed());
+  try { localStorage.setItem(SG_READ_SPEED_KEY, String(PLAY_SPEEDS[(i + 1) % PLAY_SPEEDS.length])); } catch (e) { /* private mode */ }
   sgReaderSync();
 }
 
@@ -650,7 +641,6 @@ function sgReaderSpeed() {
 // (gen), so a tap elsewhere never has two readings running at once.
 function sgReadStartAt(u) {
   const gen = ++sgRead.gen;
-  sgRead.lastLang = null;
   const ss = window.speechSynthesis;
   const busy = ss.speaking || ss.pending;
   cancelSpeechIfBusy();
@@ -726,22 +716,8 @@ function sgReadPart(u, parts, k, gen, retried) {
       else setTimeout(() => sgReadPart(u, parts, k, gen, true), 150);
     }
   }, 400);
-  // Test copy only (26 Nov 2026, on trial): on Android there's a short
-  // flicker about 1/4 s after each change of language - the speech engine
-  // switching voices. A silent word in the new voice first, queued straight
-  // before the real piece, may let the switch happen where it can't be
-  // heard, at the cost of a short pause at each change. Andrew compares
-  // test and live; keep it (drop the test check) or remove it.
-  if (SG_WARMUP && p.lang !== sgRead.lastLang) {
-    const warm = new SpeechSynthesisUtterance(p.lang === 'ja' ? 'ええと' : 'well then');
-    warm.lang = utter.lang; if (v) warm.voice = v; warm.volume = 0; warm.rate = 1.3;
-    sgRead.warm = warm;   // kept, as utter
-    window.speechSynthesis.speak(warm);
-  }
-  sgRead.lastLang = p.lang;
   window.speechSynthesis.speak(utter);
 }
-const SG_WARMUP = /\(core test\)/.test(document.title);
 
 function sgReadDone() {
   if (!sgRead) return;
@@ -751,10 +727,6 @@ function sgReadDone() {
   sgReaderMsg('End of the guide. Play starts it again.');
 }
 
-const SG_ICON = {
-  play: '<svg viewBox="0 0 24 24" width="22" height="22"><polygon points="7,4 20,12 7,20" fill="currentColor"/></svg>',
-  pause: '<svg viewBox="0 0 24 24" width="22" height="22"><rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor"/></svg>',
-};
 
 // Tap a line while the bar is open: read from there. Not a fold's title,
 // and not the tap that ends holding a word.
@@ -773,3 +745,4 @@ document.addEventListener('click', e => {
 });
 // Away from the app: stop (the voice is cut off anyway), keep the place.
 document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') sgReaderPause(); });
+
